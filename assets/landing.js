@@ -24,21 +24,12 @@
     photo.alt = ocean ? 'Ảnh minh họa: bờ biển xanh' : 'Ảnh minh họa: chú chó nhỏ';
     document.getElementById('preview-caption').textContent = ocean ? 'hôm nay mình đi trốn một chút ☀' : 'gửi bạn một chút dễ thương ♡';
   });
-  document.querySelectorAll('[data-copy-bank]').forEach(function (button) {
-    button.addEventListener('click', async function () {
-      const status = button.parentElement.querySelector('[data-bank-copy-status]');
-      try {
-        await navigator.clipboard.writeText('1032313945');
-        status.textContent = 'Đã sao chép số tài khoản 1032313945.';
-      } catch (_) { status.textContent = 'Bạn có thể sao chép thủ công: 1032313945'; }
-    });
-  });
   const paymentQR = document.getElementById('account-payment-qr');
   const paymentQRError = document.getElementById('payment-qr-error');
   paymentQR.addEventListener('error', function () { paymentQR.hidden = true; paymentQRError.hidden = false; });
   paymentQR.addEventListener('load', function () { paymentQR.hidden = false; paymentQRError.hidden = true; });
   const memo = document.getElementById('payment-memo');
-  memo.addEventListener('click', function () { memo.select(); });
+
   const modal = document.getElementById('account-modal');
   const form = document.getElementById('account-form');
   const accountInput = document.getElementById('account-link');
@@ -90,92 +81,230 @@
   const shop = 'https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site';
   const get = id => document.getElementById(id);
   const orderButton = get('order-submit');
-  const note = get('order-note');
+  const shell = modal.querySelector('.account-panel');
+  const badge = modal.querySelector('.account-badge');
+  const dateInput = get('start-date');
+  const clock = get('pay-clock');
   const keys = new Map();
-  let checkout;
+  let checkout, tick, poll;
+  const today = () => new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+  const dateText = iso => iso.split('-').reverse().join('/');
+  const readKey = name => {
+    try { return keys.get(name) || sessionStorage.getItem(name); } catch { return keys.get(name); }
+  };
+  function storeKey(name,value) {
+    if(value) keys.set(name,value); else keys.delete(name);
+    try {
+      if(value) sessionStorage.setItem(name,value); else sessionStorage.removeItem(name);
+    } catch {}
+  }
+  function errorAt(id,message='') {
+    get(id).textContent = message;
+    get(id).hidden = !message;
+  }
+  function selectDate(custom) {
+    get('start-today').setAttribute('aria-pressed',String(!custom));
+    get('start-choose').setAttribute('aria-pressed',String(custom));
+    dateInput.hidden = !custom;
+    dateInput.min = today();
+    if(!custom) dateInput.value = '';
+    if(custom && !dateInput.value) dateInput.value = today();
+    errorAt('order-error');
+  }
+  get('start-today').onclick = () => selectDate(false);
+  get('start-choose').onclick = () => {
+    selectDate(true);
+    dateInput.focus();
+    try { dateInput.showPicker?.(); } catch {}
+  };
+  function stopTimers() {
+    clearInterval(tick);
+    clearInterval(poll);
+  }
   function resetOrder() {
+    stopTimers();
     checkout = null;
-    get('order-panel').hidden = true;
+    modal.classList.remove('shop-flow','paying');
+    badge.textContent = 'Nâng cấp Locket Gold';
+    for (const id of ['start-picker','pay-view','order-panel','order-key','pay-clock','account-payment','pay-retry']) get(id).hidden = true;
     get('order-key').value = '';
-    get('order-receipt').hidden = true;
-    get('account-payment').hidden = true;
+    paymentQR.removeAttribute('src');
+    get('account-payment-qr-open').removeAttribute('href');
+    get('order-copy').textContent = 'Sao chép khóa tra cứu';
     orderButton.disabled = false;
-    get('order-copy').textContent = 'Sao chép khóa';
-    note.textContent = '';
+    get('pay-refresh').disabled = false;
+    get('start-today').disabled = get('start-choose').disabled = dateInput.disabled = false;
+    errorAt('pay-error'); errorAt('order-error');
   }
   function showOrder() {
     resetOrder();
     const plan = Object.keys(plans).find(key => plans[key] === selectedPlan);
     if (plan === 'restore') return;
+    modal.classList.add('shop-flow');
     const storage = 'gold-order:' + account.username + ':' + plan;
-    let key = keys.get(storage);
-    try { key ||= sessionStorage.getItem(storage); } catch {}
-    checkout = { plan, storage, key, username: account.username, amount: selectedPlan.amount || 0 };
-    get('order-panel').hidden = false;
-    get('order-title').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
-    note.textContent = 'Khi tạo đơn, cửa hàng lưu tên tài khoản, gói và thời điểm đặt. Người bán kiểm tra và giao gói thủ công.';
-    orderButton.textContent = key ? 'Xem đơn vừa tạo' : 'Tạo đơn cho @' + account.username;
+    const key = readKey(storage);
+    const start = key && readKey(storage+':date');
+    checkout = {plan,storage,key,start,username:account.username,amount:selectedPlan.amount || 0};
+    get('order-panel').hidden = get('start-picker').hidden = false;
+    selectDate(!!start);
+    if(start)dateInput.value = start;
+    if(key)get('start-today').disabled = get('start-choose').disabled = dateInput.disabled = true;
+    orderButton.textContent = key ? 'Xem đơn đã tạo · '+selectedPlan.price :
+      selectedPlan.amount ? 'Tiếp tục thanh toán · '+selectedPlan.price : 'Xác nhận dùng thử miễn phí';
   }
-  orderButton.addEventListener('click', async () => {
-    const current = checkout;
-    if (!current || orderButton.disabled) return;
-    orderButton.disabled = true;
-    get('account-payment').hidden = true;
-    note.textContent = 'Đang kiểm tra đơn…';
-    try {
-      if (!current.key) {
-        current.key = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, '0')).join('');
-        keys.set(current.storage, current.key);
-        try { sessionStorage.setItem(current.storage, current.key); } catch {}
+  function forget(current) {
+    storeKey(current.storage,null);
+    storeKey(current.storage+':date',null);
+  }
+  function renderOrder(current,data) {
+    if(current!==checkout)return;
+    if (data.amount!==current.amount || data.plan!==current.plan || data.username!==current.username ||
+        !/^[0-9A-F]{16}$/.test(data.code) || (current.code && data.code!==current.code))
+      throw Error('Thông tin đơn không khớp. Hãy kiểm tra lại.');
+    const paying = data.state==='pending' && data.amount>0;
+    const seconds = Math.max(0,Math.ceil((data.qr_until-data.server_time)/1000));
+    if(paying && seconds>0){
+      const qr = new URL(data.qr);
+      if(qr.origin!=='https://img.vietqr.io'||qr.pathname!=='/image/970436-1032313945-compact2.png'||
+          qr.searchParams.get('amount')!==String(data.amount)||qr.searchParams.get('addInfo')!=='LG'+data.code||
+          data.memo!=='LG'+data.code)throw Error('Không thể xác minh mã thanh toán.');
+      qr.pathname=qr.pathname.replace('-compact2.png','-qr_only.png');
+      if(paymentQR.src!==qr.href){
+        paymentQRError.hidden=true; paymentQR.hidden=false;
+        paymentQR.alt='VietQR · '+selectedPlan.price+' · '+data.memo;
+        paymentQR.src=qr.href;
+        get('account-payment-qr-open').href=qr.href;
       }
-      const response = await fetch(shop + '/api/orders', {
-        method: 'POST', headers: { 'Content-Type':'application/json', 'X-Receipt':current.key },
-        body: JSON.stringify({username:current.username,plan:current.plan}),
-        signal: AbortSignal.timeout(15000), referrerPolicy:'no-referrer'
-      });
-      const data = await response.json();
-      if (current !== checkout) return;
-      if (!response.ok) throw Error(data.error || 'Chưa thể tạo đơn.');
-      if (data.amount !== current.amount || data.plan !== current.plan || data.username !== current.username)
-        throw Error('Thông tin đơn không khớp. Vui lòng tải lại trang.');
-      const states = {pending:'Chờ xác nhận',paid:'Đã nhận tiền, chờ giao gói',fulfilled:'Đã giao gói',expired:'Hết hạn',cancelled:'Đã hủy'};
-      note.textContent = 'LG' + data.code + ' · ' + states[data.state] +
-        (data.expires ? ' · Hạn ' + new Date(data.expires).toLocaleString('vi-VN') : '');
-      get('order-key').value = current.key;
-      get('order-receipt').hidden = false;
-      orderButton.textContent = 'Cập nhật trạng thái đơn';
-      if (data.state === 'pending' && data.amount) {
-        const qr = new URL(data.qr);
-        if (qr.origin !== 'https://img.vietqr.io' || qr.pathname !== '/image/970436-1032313945-compact2.png' ||
-          qr.searchParams.get('amount') !== String(data.amount) || qr.searchParams.get('addInfo') !== 'LG'+data.code ||
-          data.memo !== 'LG'+data.code) throw Error('Không thể xác minh QR. Vui lòng liên hệ người bán.');
-        memo.value = data.memo;
-        get('account-payment').querySelector('h3').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
-        get('qr-amount').textContent = selectedPlan.price;
-        paymentQR.alt = 'QR Vietcombank ' + selectedPlan.price + ' · ' + data.memo;
-        paymentQRError.hidden = true;
-        paymentQR.hidden = false;
-        paymentQR.src = qr.href;
-        get('account-payment-qr-open').href = qr.href;
-        get('account-payment').hidden = false;
-      }
-      if (['expired','cancelled'].includes(data.state)) {
-        keys.delete(current.storage);
-        try { sessionStorage.removeItem(current.storage); } catch {}
-        note.textContent += '. Mở lại gói để tạo đơn mới.';
-      }
-    } catch (error) {
-      if (current !== checkout) return;
-      note.textContent = error.name === 'Error' ? error.message : 'Chưa kết nối được. Thử lại để kiểm tra cùng đơn.';
-      orderButton.textContent = 'Thử lại';
-    } finally {
-      if (current === checkout) orderButton.disabled = false;
+      memo.textContent=data.memo;
+      get('qr-amount').textContent=selectedPlan.price;
+      get('qr-amount').dataset.raw=String(data.amount);
     }
+    const opening=!current.code;
+    current.code=data.code;
+    current.state=data.state;
+    current.until=Date.now()+data.qr_until-data.server_time;
+    modal.classList.add('paying');
+    get('order-panel').hidden=true;
+    get('pay-view').hidden=false;
+    get('order-key').value=current.key;
+    const qrActive=paying && seconds>0;
+    if(!qrActive) {
+      paymentQR.removeAttribute('src');
+      get('account-payment-qr-open').removeAttribute('href');
+      memo.textContent='';
+    }
+    get('account-payment').hidden=clock.hidden=!qrActive;
+    get('pay-retry').hidden=!(paying && !qrActive);
+    badge.textContent=qrActive?'VietQR':selectedPlan.name;
+    const titles={pending:paying?(qrActive?'Quét mã để thanh toán':'Đã hết thời gian quét mã'):'Đã nhận yêu cầu dùng thử',paid:'Đã nhận thanh toán',fulfilled:'Đã giao gói',expired:'Gói đã hết hạn',cancelled:'Đơn đã hủy'};
+    accountTitle.textContent=titles[data.state]||'Trạng thái đơn';
+    const states={
+      pending:paying?(qrActive?'Đang chờ cửa hàng xác nhận chuyển khoản.':'Nếu đã chuyển, không chuyển thêm. Đơn vẫn được đối soát. Hãy kiểm tra lại trạng thái.'):'Cửa hàng sẽ kiểm tra và xác nhận lượt dùng thử.',
+      paid:'Cửa hàng đã xác nhận tiền và đang chờ giao gói.',
+      fulfilled:data.expires?'Hạn gói: '+new Date(data.expires).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Gói vĩnh viễn đã được cửa hàng xác nhận.',
+      expired:'Bạn có thể chọn gói mới.',cancelled:'Vui lòng không chuyển tiền cho đơn này.'
+    };
+    get('order-note').textContent=states[data.state]||'';
+    get('order-note').classList.toggle('waiting',data.state==='pending'||data.state==='paid');
+    get('pay-summary').textContent='@'+current.username+' · '+(qrActive?dateText(data.start_on||new Date(data.created+25200000).toISOString().slice(0,10)):'LG'+data.code);
+    get('pay-summary').title='Tài khoản và ngày bắt đầu dự kiến hoặc mã đơn';
+    if(['cancelled','expired'].includes(data.state))forget(current);
+    errorAt('pay-error');
+    clearInterval(tick);
+    if(qrActive){
+      const update=()=>{
+        const left=Math.max(0,Math.ceil((current.until-Date.now())/1000));
+        clock.textContent='⌛ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+        if(!left)renderOrder(current,{...data,server_time:data.qr_until});
+      };
+      tick=setInterval(update,1000);
+      update();
+    }
+    if(opening){
+      shell.scrollTop=0;
+      accountTitle.focus({preventScroll:true});
+      poll=setInterval(()=>{if(!document.hidden && !modal.hidden)refreshOrder();},15000);
+    }
+    if(!['pending','paid'].includes(data.state) || (paying && !qrActive))stopTimers();
+  }
+  async function requestOrder(current,create){
+    const body=create?{username:current.username,plan:current.plan,...(current.start?{start_on:current.start}:{})}:{};
+    const response=await fetch(shop+(create?'/api/orders':'/api/status'),{
+      method:'POST',headers:{'Content-Type':'application/json','X-Receipt':current.key},
+      body:JSON.stringify(body),signal:AbortSignal.timeout(15000),referrerPolicy:'no-referrer'
+    });
+    const data=await response.json();
+    if(current!==checkout)return;
+    if(!response.ok){
+      if([400,404,429].includes(response.status)&&!current.code){forget(current);current.key=null;}
+      throw Error(data.error||'Vui lòng thử lại.');
+    }
+    renderOrder(current,data);
+  }
+  async function refreshOrder(){
+    const current=checkout;
+    if(!current?.code||current.busy)return;
+    current.busy=true;
+    get('pay-refresh').disabled=true;
+    try{await requestOrder(current,false);}
+    catch{if(checkout===current)errorAt('pay-error','Chưa cập nhật được trạng thái. Hãy kiểm tra lại trước khi chuyển tiền.');}
+    finally{current.busy=false;if(checkout===current)get('pay-refresh').disabled=false;}
+  }
+  get('pay-refresh').onclick=refreshOrder;
+  get('pay-retry').onclick=async()=>{
+    const current=checkout;
+    if(!current||current.busy||!confirm('Chỉ tạo đơn mới khi bạn chưa chuyển tiền cho đơn cũ. Tiếp tục?'))return;
+    await refreshOrder();
+    if(checkout!==current||!get('pay-error').hidden||current.state!=='pending'||!get('account-payment').hidden)return;
+    forget(current);
+    showOrder();
+    accountTitle.textContent='Xác nhận tài khoản';
+    shell.scrollTop=0;
+  };
+  orderButton.onclick=async()=>{
+    const current=checkout;
+    if(!current||orderButton.disabled)return;
+    if(!current.key&&!dateInput.hidden&&(!dateInput.value||dateInput.value<today()||!dateInput.validity.valid)){
+      errorAt('order-error','Chọn ngày từ hôm nay theo giờ Việt Nam.');return;
+    }
+    errorAt('order-error');
+    orderButton.disabled=true;
+    const label=orderButton.textContent;
+    orderButton.textContent='Đang kiểm tra đơn…';
+    get('start-today').disabled=get('start-choose').disabled=dateInput.disabled=true;
+    try{
+      if(!current.key){
+        current.start=dateInput.hidden?null:dateInput.value;
+        current.key=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+        storeKey(current.storage,current.key);
+        storeKey(current.storage+':date',current.start);
+      }
+      await requestOrder(current,true);
+    }catch(e){
+      if(checkout===current)errorAt('order-error',e.name==='Error'?e.message:'Chưa kết nối được. Vui lòng thử lại cùng đơn.');
+    }finally{
+      if(checkout===current){
+        orderButton.disabled=false;
+        orderButton.textContent=label;
+        if(!current.key)get('start-today').disabled=get('start-choose').disabled=dateInput.disabled=false;
+      }
+    }
+  };
+  async function copyValue(button,value,field){
+    const text=button.textContent;
+    button.disabled=true;
+    try{await navigator.clipboard.writeText(value);button.textContent='Đã chép';}
+    catch{
+      if(field){field.hidden=false;field.focus();field.select();}
+      else window.prompt('Sao chép thông tin chuyển khoản',value);
+    }
+    setTimeout(()=>{button.textContent=text;button.disabled=false;},1600);
+  }
+  modal.querySelectorAll('[data-transfer]').forEach(button=>{
+    const field=get(button.dataset.transfer);
+    button.onclick=()=>copyValue(button,field.dataset.raw||field.textContent);
   });
-  get('order-copy').addEventListener('click', async function () {
-    try { await navigator.clipboard.writeText(get('order-key').value); this.textContent = 'Đã sao chép khóa'; }
-    catch { get('order-key').focus(); get('order-key').select(); }
-  });
+  get('order-copy').onclick=function(){copyValue(this,get('order-key').value,get('order-key'));};
 
   function resetAccountResult() {
     resetOrder();
@@ -183,12 +312,9 @@
     lookupController = null; lookupResult = null; lookupMessage = '';
     account = null; result.hidden = true; accountCheck.hidden = false;
     document.getElementById('account-payment').hidden = true;
-    document.getElementById('payment-memo').value = '';
+    memo.textContent = '';
     paymentQR.hidden = true;
-    paymentQR.removeAttribute('src');
-    document.getElementById('account-payment-qr-open').removeAttribute('href');
     paymentQRError.hidden = true;
-    modal.querySelectorAll('[data-bank-copy-status]').forEach(function (el) { el.textContent = ''; });
     installPanel.hidden = true; resetCopy(); setAccountStep(1);
     document.getElementById('account-details').open = false;
     accountCheck.textContent = checkLabel;
@@ -257,7 +383,7 @@
     const gold = lookupResult?.is_gold;
     const badge = modal.querySelector('.account-gold-status');
     badge.dataset.status = gold === true ? 'active' : gold === false ? 'inactive' : 'unknown';
-    badge.textContent = gold === true ? 'ĐÃ CÓ GOLD' : gold === false ? 'CHƯA CÓ GOLD' : 'CHƯA XÁC MINH';
+    badge.textContent = gold === true ? 'ĐÃ CÓ GOLD' : gold === false ? 'BẢN FREE' : 'CHƯA XÁC MINH';
     document.getElementById('account-provider-gold').textContent = gold === true ? 'Đã có Gold' : gold === false ? 'Chưa có Gold' : 'Chưa xác minh';
     document.getElementById('account-provider-package').textContent = lookupResult?.package_name || 'Chưa có dữ liệu';
     const packageExpiry = new Date(lookupResult?.expires_at || '');
@@ -285,7 +411,7 @@
   function closeAccountModal() {
     if (lookupController) lookupController.abort();
     lookupController = null;
-    modal.hidden = true; resetCopy(); document.body.classList.remove('modal-open');
+    modal.hidden = true; resetOrder(); resetCopy(); document.body.classList.remove('modal-open');
     backgroundState.forEach(function (entry) {
       entry.element.inert = entry.inert;
       if (entry.hidden === null) entry.element.removeAttribute('aria-hidden'); else entry.element.setAttribute('aria-hidden', entry.hidden);
