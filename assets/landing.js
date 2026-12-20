@@ -24,14 +24,6 @@
     photo.alt = ocean ? 'Ảnh minh họa: bờ biển xanh' : 'Ảnh minh họa: chú chó nhỏ';
     document.getElementById('preview-caption').textContent = ocean ? 'hôm nay mình đi trốn một chút ☀' : 'gửi bạn một chút dễ thương ♡';
   });
-  const steps = document.querySelectorAll('.guide-step'); const panels = document.querySelectorAll('.guide-panel');
-  function selectStep(id) {
-    panels.forEach(function (panel) { panel.hidden = panel.id !== id; });
-    steps.forEach(function (step) { const active = step.hash === '#' + id; step.classList.toggle('selected', active); if (active) step.setAttribute('aria-current', 'step'); else step.removeAttribute('aria-current'); });
-  }
-  steps.forEach(function (step) { step.addEventListener('click', function (event) { event.preventDefault(); selectStep('guide-' + step.dataset.step); }); });
-  selectStep(/^#guide-[123]$/.test(location.hash) ? location.hash.slice(1) : 'guide-1');
-  window.addEventListener('hashchange', function () { if (/^#guide-[123]$/.test(location.hash)) selectStep(location.hash.slice(1)); });
   document.querySelectorAll('[data-copy-bank]').forEach(function (button) {
     button.addEventListener('click', async function () {
       const status = button.parentElement.querySelector('[data-bank-copy-status]');
@@ -342,9 +334,4 @@
     setAccountStep(2); document.getElementById('account-install-open').focus();
   });
   modal.querySelector('.account-edit').addEventListener('click', function () { resetAccountResult(); clearAccountError(); accountInput.focus(); accountInput.select(); });
-  if (window.LocketProfileInfo) {
-    document.getElementById('cert-fingerprint').textContent = 'SHA-256: ' + window.LocketProfileInfo.certificate.sha256;
-    const list = document.getElementById('dns-domains'); list.textContent = '';
-    window.LocketProfileInfo.dns.domains.forEach(function (domain) { const item = document.createElement('li'); item.textContent = domain; list.appendChild(item); });
-  }
 }());
