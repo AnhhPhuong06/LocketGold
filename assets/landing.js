@@ -32,20 +32,6 @@
   steps.forEach(function (step) { step.addEventListener('click', function (event) { event.preventDefault(); selectStep('guide-' + step.dataset.step); }); });
   selectStep(/^#guide-[123]$/.test(location.hash) ? location.hash.slice(1) : 'guide-1');
   window.addEventListener('hashchange', function () { if (/^#guide-[123]$/.test(location.hash)) selectStep(location.hash.slice(1)); });
-  const copy = document.getElementById('copy-profile'); copy.hidden = false; let toastTimer;
-  copy.addEventListener('click', async function () {
-    const url = new URL('./AnhhPhuongg.mobileconfig', location.href).href;
-    try {
-      if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(url);
-      const toast = document.getElementById('toast'); toast.textContent = 'Đã sao chép link hồ sơ'; toast.classList.add('visible');
-      clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('visible'); }, 3000);
-      document.getElementById('copy-fallback').hidden = true;
-    } catch (_) {
-      document.getElementById('copy-fallback').hidden = false;
-      const input = document.getElementById('profile-url'); input.value = url; input.focus(); input.select();
-    }
-  });
   document.querySelectorAll('[data-copy-bank]').forEach(function (button) {
     button.addEventListener('click', async function () {
       const status = button.parentElement.querySelector('[data-bank-copy-status]');
