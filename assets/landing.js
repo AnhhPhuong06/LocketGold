@@ -87,7 +87,98 @@
     document.getElementById('account-copy-fallback').hidden = true;
     document.getElementById('account-copy-value').value = '';
   }
+  const shop = 'https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site';
+  const get = id => document.getElementById(id);
+  const orderButton = get('order-submit');
+  const note = get('order-note');
+  const keys = new Map();
+  let checkout;
+  function resetOrder() {
+    checkout = null;
+    get('order-panel').hidden = true;
+    get('order-key').value = '';
+    get('order-receipt').hidden = true;
+    get('account-payment').hidden = true;
+    orderButton.disabled = false;
+    get('order-copy').textContent = 'Sao chép khóa';
+    note.textContent = '';
+  }
+  function showOrder() {
+    resetOrder();
+    const plan = Object.keys(plans).find(key => plans[key] === selectedPlan);
+    if (plan === 'restore') return;
+    const storage = 'gold-order:' + account.username + ':' + plan;
+    let key = keys.get(storage);
+    try { key ||= sessionStorage.getItem(storage); } catch {}
+    checkout = { plan, storage, key, username: account.username, amount: selectedPlan.amount || 0 };
+    get('order-panel').hidden = false;
+    get('order-title').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
+    note.textContent = 'Khi tạo đơn, cửa hàng lưu tên tài khoản, gói và thời điểm đặt. Người bán kiểm tra và giao gói thủ công.';
+    orderButton.textContent = key ? 'Xem đơn vừa tạo' : 'Tạo đơn cho @' + account.username;
+  }
+  orderButton.addEventListener('click', async () => {
+    const current = checkout;
+    if (!current || orderButton.disabled) return;
+    orderButton.disabled = true;
+    get('account-payment').hidden = true;
+    note.textContent = 'Đang kiểm tra đơn…';
+    try {
+      if (!current.key) {
+        current.key = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, '0')).join('');
+        keys.set(current.storage, current.key);
+        try { sessionStorage.setItem(current.storage, current.key); } catch {}
+      }
+      const response = await fetch(shop + '/api/orders', {
+        method: 'POST', headers: { 'Content-Type':'application/json', 'X-Receipt':current.key },
+        body: JSON.stringify({username:current.username,plan:current.plan}),
+        signal: AbortSignal.timeout(15000), referrerPolicy:'no-referrer'
+      });
+      const data = await response.json();
+      if (current !== checkout) return;
+      if (!response.ok) throw Error(data.error || 'Chưa thể tạo đơn.');
+      if (data.amount !== current.amount || data.plan !== current.plan || data.username !== current.username)
+        throw Error('Thông tin đơn không khớp. Vui lòng tải lại trang.');
+      const states = {pending:'Chờ xác nhận',paid:'Đã nhận tiền, chờ giao gói',fulfilled:'Đã giao gói',expired:'Hết hạn',cancelled:'Đã hủy'};
+      note.textContent = 'LG' + data.code + ' · ' + states[data.state] +
+        (data.expires ? ' · Hạn ' + new Date(data.expires).toLocaleString('vi-VN') : '');
+      get('order-key').value = current.key;
+      get('order-receipt').hidden = false;
+      orderButton.textContent = 'Cập nhật trạng thái đơn';
+      if (data.state === 'pending' && data.amount) {
+        const qr = new URL(data.qr);
+        if (qr.origin !== 'https://img.vietqr.io' || qr.pathname !== '/image/970436-1032313945-compact2.png' ||
+          qr.searchParams.get('amount') !== String(data.amount) || qr.searchParams.get('addInfo') !== 'LG'+data.code ||
+          data.memo !== 'LG'+data.code) throw Error('Không thể xác minh QR. Vui lòng liên hệ người bán.');
+        memo.value = data.memo;
+        get('account-payment').querySelector('h3').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
+        get('qr-amount').textContent = selectedPlan.price;
+        paymentQR.alt = 'QR Vietcombank ' + selectedPlan.price + ' · ' + data.memo;
+        paymentQRError.hidden = true;
+        paymentQR.hidden = false;
+        paymentQR.src = qr.href;
+        get('account-payment-qr-open').href = qr.href;
+        get('account-payment').hidden = false;
+      }
+      if (['expired','cancelled'].includes(data.state)) {
+        keys.delete(current.storage);
+        try { sessionStorage.removeItem(current.storage); } catch {}
+        note.textContent += '. Mở lại gói để tạo đơn mới.';
+      }
+    } catch (error) {
+      if (current !== checkout) return;
+      note.textContent = error.name === 'Error' ? error.message : 'Chưa kết nối được. Thử lại để kiểm tra cùng đơn.';
+      orderButton.textContent = 'Thử lại';
+    } finally {
+      if (current === checkout) orderButton.disabled = false;
+    }
+  });
+  get('order-copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(get('order-key').value); this.textContent = 'Đã sao chép khóa'; }
+    catch { get('order-key').focus(); get('order-key').select(); }
+  });
+
   function resetAccountResult() {
+    resetOrder();
     if (lookupController) lookupController.abort();
     lookupController = null; lookupResult = null; lookupMessage = '';
     account = null; result.hidden = true; accountCheck.hidden = false;
@@ -117,19 +208,7 @@
     const profiles = window.LocketPublicProfiles;
     const cached = profiles && Object.prototype.hasOwnProperty.call(profiles, account.username) ? profiles[account.username] : null;
     const profile = lookupResult ? { displayName: lookupResult.name, avatar: lookupResult.avatar || cached?.avatar, checkedAt: lookupResult.checked_at } : cached;
-    document.getElementById('account-payment').hidden = !selectedPlan.amount;
-    document.getElementById('payment-memo').value = ('UPLOCKET ' + account.username).slice(0, 50);
-    if (selectedPlan.amount) {
-      document.querySelector('#account-payment h3').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
-      document.getElementById('qr-amount').textContent = selectedPlan.price;
-      paymentQR.alt = 'QR Vietcombank ' + selectedPlan.price + ' cho ' + selectedPlan.name;
-      const qr = new URL('https://img.vietqr.io/image/970436-1032313945-compact2.png');
-      qr.search = new URLSearchParams({ amount: String(selectedPlan.amount), addInfo: document.getElementById('payment-memo').value, accountName: 'TA ANH PHUONG' }).toString();
-      paymentQRError.hidden = true;
-      paymentQR.hidden = false;
-      paymentQR.src = qr.href;
-      document.getElementById('account-payment-qr-open').href = qr.href;
-    }
+    showOrder();
     const currentAccount = account;
     const avatar = document.getElementById('account-avatar');
     const initials = account.username.slice(0, 2).toUpperCase();

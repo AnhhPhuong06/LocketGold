@@ -121,3 +121,12 @@ html{scrollbar-gutter:stable}
 .annual-pricing{display:flex!important;justify-content:center}.annual-pricing .price-card{width:100%;max-width:460px}.annual-payment{margin:24px auto;padding:24px;border:1px solid #e6d9bc;border-radius:24px;background:#fff9e9;max-width:680px;overflow-wrap:anywhere}.annual-payment h3{margin:8px 0 16px}.annual-payment p{font-size:14px;line-height:1.7;margin:12px 0}.annual-payment dl{margin:16px 0}.annual-payment dl>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #e6d9bc}.annual-payment dd{margin:0;font-weight:800;text-align:right}.annual-payment input{width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:1px solid #c9b88e;border-radius:12px;background:white;font:inherit}.account-payment{margin:16px 0;padding:16px}.account-payment p{font-size:12px}.account-payment label{font-size:12px}.annual-payment[hidden]{display:none!important}
 
 .payment-qr{margin:20px 0;text-align:center}.payment-qr img{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 12px;background:white;border-radius:12px}.payment-qr img[hidden]{display:none}.payment-qr figcaption{font-size:12px;line-height:1.6;margin-bottom:10px}.payment-qr a{display:inline-block;padding:10px;color:inherit;text-decoration:underline}
+
+#order-panel {color:#251c09;background:#fff9e9;border:1px solid #eedbb0;border-radius:18px;overflow-wrap:anywhere}
+#order-panel h3 {margin:0;font-size:18px}
+#order-panel #order-note,#order-receipt label {font-size:14px;line-height:1.5}
+#order-receipt {margin-top:14px;padding-top:14px;border-top:1px dashed #d6bf8b}
+#order-receipt input {box-sizing:border-box;display:block;width:100%;min-width:0;margin:8px 0}
+#order-panel button {width:100%;font-size:15px;cursor:pointer}
+#order-panel button:disabled {opacity:.65;cursor:wait}
+#order-receipt a {display:block;text-align:center;font-size:14px;padding:6px}
