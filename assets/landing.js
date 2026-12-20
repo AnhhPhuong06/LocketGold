@@ -44,10 +44,11 @@
   const entryInstructions = accountInstructions.textContent;
   const lookupConfig = window.LocketLookupConfig || {};
   const lookupEnabled = lookupConfig.enabled === true && typeof lookupConfig.endpoint === 'string';
-  const checkLabel = lookupEnabled ? 'Kiểm tra tại Uplocket' : 'Kiểm tra link Locket';
+  const checkLabel = 'Kiểm tra tài khoản';
   accountCheck.textContent = checkLabel;
-  document.getElementById('account-lookup-notice').hidden = !lookupEnabled;
-  if (lookupEnabled) document.getElementById('account-disclaimer').textContent = 'Username được gửi đến Uplocket để tra cứu khi bạn nhấn kiểm tra. Chỉ các trường hiển thị công khai được trả về. Trạng thái từ Uplocket không phải xác nhận thuê bao chính thức từ Locket; không kích hoạt hoặc mua gói tại bước này.';
+  document.getElementById('account-lookup-notice').hidden = false;
+  if (!lookupEnabled) document.getElementById('account-lookup-notice').textContent = 'Username được gửi đến cửa hàng để kiểm tra đơn.';
+  if (lookupEnabled) document.getElementById('account-disclaimer').textContent = 'Username được gửi đến cửa hàng để kiểm tra đơn và Uplocket để tra cứu hồ sơ. Chỉ các trường hiển thị công khai được trả về. Trạng thái từ Uplocket không phải xác nhận thuê bao chính thức từ Locket; không kích hoạt hoặc mua gói tại bước này.';
   const plans = {
     trial: { name: 'Gói dùng thử', duration: '3 ngày', price: 'Miễn phí' },
     year: { name: 'Locket Gold 1 Năm', duration: '1 năm', amount: 79000 },
@@ -181,6 +182,7 @@
     }
     const opening=!current.code;
     current.code=data.code;
+    if(data.state==='pending')updateShopBadge(true);
     current.state=data.state;
     current.until=Date.now()+data.qr_until-data.server_time;
     modal.classList.add('paying');
@@ -325,12 +327,22 @@
     accountTitle.textContent = selectedPlan === plans.restore ? 'Tìm lại tài khoản Locket' : entryTitle;
     accountInstructions.textContent = entryInstructions;
     accountInstructions.hidden = false;
-    document.getElementById('account-lookup-notice').hidden = !lookupEnabled;
+    document.getElementById('account-lookup-notice').hidden = false;
     modal.setAttribute('aria-describedby', 'account-instructions account-disclaimer');
     accountInput.readOnly = false;
     document.getElementById('account-file-details').open = false;
   }
-  function showAccountDetails() {
+  function updateShopBadge(hasOrder) {
+    const label = modal.querySelector('.account-gold-status');
+    const hint = get('shop-badge-note');
+    label.dataset.status = hasOrder === true ? 'active' : hasOrder === false ? 'inactive' : 'unknown';
+    label.textContent = hasOrder === true ? 'ĐÃ CÓ GOLD' : hasOrder === false ? 'CHƯA CÓ GOLD' : 'LỖI TRA CỨU';
+    hint.hidden = hasOrder === false;
+    hint.textContent = hasOrder === true
+      ? 'Nhãn này tính cả đơn chờ thanh toán. Có đơn chưa có nghĩa là Gold đã được kích hoạt.'
+      : 'Chưa kiểm tra được đơn tại cửa hàng. Vui lòng thử lại.';
+  }
+  function showAccountDetails(hasOrder) {
     const profiles = window.LocketPublicProfiles;
     const cached = profiles && Object.prototype.hasOwnProperty.call(profiles, account.username) ? profiles[account.username] : null;
     const profile = lookupResult ? { displayName: lookupResult.name, avatar: lookupResult.avatar || cached?.avatar, checkedAt: lookupResult.checked_at } : cached;
@@ -381,15 +393,13 @@
     document.getElementById('account-detail-price').textContent = selectedPlan.price;
     document.getElementById('account-detail-duration').textContent = selectedPlan.duration;
     const gold = lookupResult?.is_gold;
-    const badge = modal.querySelector('.account-gold-status');
-    badge.dataset.status = gold === true ? 'active' : gold === false ? 'inactive' : 'unknown';
-    badge.textContent = gold === true ? 'ĐÃ CÓ GOLD' : gold === false ? 'BẢN FREE' : 'CHƯA XÁC MINH';
+    updateShopBadge(hasOrder);
     document.getElementById('account-provider-gold').textContent = gold === true ? 'Đã có Gold' : gold === false ? 'Chưa có Gold' : 'Chưa xác minh';
     document.getElementById('account-provider-package').textContent = lookupResult?.package_name || 'Chưa có dữ liệu';
     const packageExpiry = new Date(lookupResult?.expires_at || '');
     document.getElementById('account-provider-expiry').textContent = Number.isFinite(packageExpiry.getTime()) ? new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(packageExpiry) : 'Chưa có dữ liệu';
     document.getElementById('account-provider-note').textContent = gold === true ? 'Theo Uplocket, tài khoản đã có Gold; chưa xác nhận thuê bao chính thức từ Locket. Hồ sơ tải là bản DNS chung.' : gold === false ? 'Uplocket chưa ghi nhận Gold cho tài khoản này. Bạn có thể tải hồ sơ DNS chung ngay tại đây; hồ sơ không cấp hoặc kích hoạt gói Gold.' : lookupMessage || 'Chưa đủ dữ liệu để xác định Gold. Bạn vẫn có thể tải hồ sơ DNS chung tại đây; tải hồ sơ không thay đổi trạng thái Gold.';
-    document.getElementById('account-lookup-retry').hidden = !lookupMessage;
+    document.getElementById('account-lookup-retry').hidden = hasOrder !== null && (!lookupMessage || selectedPlan !== plans.restore);
     const primary = document.getElementById('account-primary-action');
     primary.href = './AnhhPhuongg.mobileconfig';
     primary.download = 'AnhhPhuongg.mobileconfig';
@@ -464,33 +474,42 @@
     accountInput.value = account.url;
     const currentAccount = account;
     lookupResult = null; lookupMessage = '';
-    if (lookupEnabled) {
-      const controller = new AbortController();
-      lookupController = controller;
-      accountCheck.disabled = true; accountCheck.textContent = 'Đang tra cứu…';
-      form.setAttribute('aria-busy', 'true');
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await fetch(lookupConfig.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: account.username }), signal: controller.signal, credentials: 'omit' });
-        const data = await response.json();
-        if (account !== currentAccount || modal.hidden || lookupController !== controller) return;
-        if (!response.ok || data.success !== true || data.provider !== 'uplocket' || typeof data.username !== 'string' || data.username.toLowerCase() !== account.username.toLowerCase()) throw new Error('Lookup unavailable');
-        lookupResult = data;
-      } catch (_) {
-        if (account !== currentAccount || modal.hidden || lookupController !== controller) return;
-        lookupMessage = 'Chưa kết nối được Uplocket. Trạng thái Gold chưa xác định; bạn có thể thử tra cứu lại.';
-      } finally {
-        clearTimeout(timeout);
-        if (lookupController === controller) {
-          lookupController = null;
-          accountCheck.textContent = checkLabel; form.removeAttribute('aria-busy'); syncAccountCheck();
-        }
-      }
-      if (account !== currentAccount || modal.hidden) return;
+    const controller = new AbortController();
+    lookupController = controller;
+    accountCheck.disabled = true; accountCheck.textContent = 'Đang tra cứu…';
+    form.setAttribute('aria-busy', 'true');
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    const post = async url => {
+      const response = await fetch(url, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({username:currentAccount.username}),
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'
+      });
+      if (!response.ok) throw Error('Lookup unavailable');
+      return response.json();
+    };
+    // Profile data and the shop badge are separate sources of truth.
+    const [profile, orders] = await Promise.allSettled([
+      lookupEnabled ? post(lookupConfig.endpoint) : null,
+      post(shop + '/api/order-badge')
+    ]);
+    clearTimeout(timeout);
+    if (account !== currentAccount || modal.hidden || lookupController !== controller) return;
+    lookupController = null;
+    accountCheck.textContent = checkLabel;
+    form.removeAttribute('aria-busy');
+    syncAccountCheck();
+    const data = profile.value;
+    if (data?.success === true && data.provider === 'uplocket' &&
+        typeof data.username === 'string' && data.username.toLowerCase() === currentAccount.username.toLowerCase()) {
+      lookupResult = data;
+    } else if (lookupEnabled) {
+      lookupMessage = 'Chưa kết nối được Uplocket. Bạn có thể thử tra cứu lại.';
     }
+    const hasOrder = typeof orders.value?.has_order === 'boolean' ? orders.value.has_order : null;
     accountInput.readOnly = true;
     document.getElementById('account-username').textContent = '@' + account.username;
-    showAccountDetails();
+    showAccountDetails(hasOrder);
     document.getElementById('account-profile').href = account.url;
     form.hidden = true;
     modal.classList.add('has-result');

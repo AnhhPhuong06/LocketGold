@@ -19,7 +19,7 @@
   <script src="./assets/locket-account-4bb25ac311.js" defer></script>
   <script src="./assets/public-profiles.js?v=1" defer></script>
   <script src="./assets/lookup-config.js?v=1" defer></script>
-  <script src="./assets/landing.js?v=23" defer></script>
+  <script src="./assets/landing.js?v=24" defer></script>
   <script src="./assets/uplocket/lenis.min.js" defer></script>
   <script src="./assets/uplocket/frames.js" defer></script>
   <script src="./assets/visuals.js?v=21" defer></script>
@@ -29,7 +29,7 @@
   <link rel="preload" href="./assets/quicksand-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/quicksand-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/typography.css?v=1">
-  <link rel="stylesheet" href="./assets/payment.css?v=1">
+  <link rel="stylesheet" href="./assets/payment.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -138,7 +138,7 @@
       <ol class="account-progress" aria-label="Các bước thực hiện"><li aria-current="step"><span>1</span>Tài khoản</li><li><span>2</span>Tài khoản</li><li><span>3</span>Cài DNS</li></ol>
       <h2 id="account-title" tabindex="-1">Nhập tài khoản Locket của bạn</h2>
       <p id="account-instructions">Nhập username, @username hoặc dán link trang cá nhân từ ứng dụng Locket.</p>
-      <p class="account-lookup-notice" id="account-lookup-notice" hidden>Khi kiểm tra, username được gửi đến Uplocket để tra cứu.</p>
+      <p class="account-lookup-notice" id="account-lookup-notice" hidden>Username được gửi đến cửa hàng để kiểm tra đơn và Uplocket để tra cứu hồ sơ.</p>
       <form id="account-form" novalidate>
         <div id="account-entry">
         <label class="sr-only" for="account-link">Username hoặc link trang cá nhân Locket</label>
@@ -151,9 +151,10 @@
       </form>
       <div class="account-result" id="account-result" role="region" aria-label="Tài khoản đã chọn" hidden>
         <div class="account-confirm-card">
-          <div class="account-confirm-row"><span class="account-avatar" id="account-avatar" aria-hidden="true">AP</span><div class="account-identity"><a id="account-profile" href="https://locket.cam/" target="_blank" rel="noopener noreferrer"><strong id="account-display-name"></strong></a><span id="account-username"></span></div><span class="account-gold-status" data-status="unknown">CHƯA XÁC MINH</span></div>
+          <div class="account-confirm-row"><span class="account-avatar" id="account-avatar" aria-hidden="true">AP</span><div class="account-identity"><a id="account-profile" href="https://locket.cam/" target="_blank" rel="noopener noreferrer"><strong id="account-display-name"></strong></a><span id="account-username"></span></div><span class="account-gold-status" data-status="unknown" aria-describedby="shop-badge-note">ĐANG KIỂM TRA</span></div>
           <p class="account-photo-source" id="account-photo-source" hidden></p>
           <button class="account-edit" type="button">Không phải bạn? Đổi tài khoản</button>
+          <p id="shop-badge-note" hidden></p>
           <div id="start-picker" hidden>
             <div class="start-row">
               <span>Thành viên từ</span>
@@ -243,7 +244,7 @@
         <a class="button account-install-download" href="./AnhhPhuongg.mobileconfig" download="AnhhPhuongg.mobileconfig">Tải hồ sơ DNS hiện có</a>
         <button class="account-install-back" id="account-install-back" type="button">← Quay lại tài khoản</button>
       </section>
-      <p class="account-disclaimer sr-only" id="account-disclaimer">Chỉ kiểm tra định dạng ngay trên trình duyệt, không lưu hoặc gửi link. Bước này chưa đặt mua hay kích hoạt Gold; giá và thời hạn do Uplocket xác nhận.</p>
+      <p class="account-disclaimer sr-only" id="account-disclaimer">Username được gửi đến cửa hàng để kiểm tra đơn. Bước này chưa đặt mua hay kích hoạt Gold; giá và thời hạn do Uplocket xác nhận.</p>
     </div></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -82,3 +82,7 @@
 #order-panel,#account-result{overflow-wrap:anywhere}
 #account-result #pay-view #order-key{font-family:monospace;font-size:14px}
 .shop-flow .account-confirm-card #account-lookup-retry{font-size:12px}
+
+#shop-badge-note{margin:6px 0 0;font-size:12px;line-height:1.45;color:#736142;font-weight:600}
+.account-confirm-card .account-gold-status[data-status=active]{background:#dcfce7;color:#136b36}
+.account-confirm-card .account-gold-status[data-status=unknown]{background:#fff0dd;color:#92400e}
