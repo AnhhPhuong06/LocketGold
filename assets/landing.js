@@ -182,7 +182,10 @@
     }
     const opening=!current.code;
     current.code=data.code;
-    if(data.state==='pending')updateShopBadge(true);
+    // A new or unpaid order cannot change an existing paid badge.
+    if (data.amount > 0 && data.paid && ['paid','fulfilled'].includes(data.state)) {
+      updateShopBadge(true);
+    }
     current.state=data.state;
     current.until=Date.now()+data.qr_until-data.server_time;
     modal.classList.add('paying');
@@ -332,17 +335,17 @@
     accountInput.readOnly = false;
     document.getElementById('account-file-details').open = false;
   }
-  function updateShopBadge(hasOrder) {
+  function updateShopBadge(hasPaidOrder) {
     const label = modal.querySelector('.account-gold-status');
     const hint = get('shop-badge-note');
-    label.dataset.status = hasOrder === true ? 'active' : hasOrder === false ? 'inactive' : 'unknown';
-    label.textContent = hasOrder === true ? 'ĐÃ CÓ GOLD' : hasOrder === false ? 'CHƯA CÓ GOLD' : 'LỖI TRA CỨU';
-    hint.hidden = hasOrder === false;
-    hint.textContent = hasOrder === true
-      ? 'Nhãn này tính cả đơn chờ thanh toán. Có đơn chưa có nghĩa là Gold đã được kích hoạt.'
+    label.dataset.status = hasPaidOrder === true ? 'active' : hasPaidOrder === false ? 'inactive' : 'unknown';
+    label.textContent = hasPaidOrder === true ? 'ĐÃ CÓ GOLD' : hasPaidOrder === false ? 'CHƯA CÓ GOLD' : 'LỖI TRA CỨU';
+    hint.hidden = hasPaidOrder === false;
+    hint.textContent = hasPaidOrder === true
+      ? 'Cửa hàng đã xác nhận thanh toán. Tra cứu đơn để xem tình trạng giao gói.'
       : 'Chưa kiểm tra được đơn tại cửa hàng. Vui lòng thử lại.';
   }
-  function showAccountDetails(hasOrder) {
+  function showAccountDetails(hasPaidOrder) {
     const profiles = window.LocketPublicProfiles;
     const cached = profiles && Object.prototype.hasOwnProperty.call(profiles, account.username) ? profiles[account.username] : null;
     const profile = lookupResult ? { displayName: lookupResult.name, avatar: lookupResult.avatar || cached?.avatar, checkedAt: lookupResult.checked_at } : cached;
@@ -393,13 +396,13 @@
     document.getElementById('account-detail-price').textContent = selectedPlan.price;
     document.getElementById('account-detail-duration').textContent = selectedPlan.duration;
     const gold = lookupResult?.is_gold;
-    updateShopBadge(hasOrder);
+    updateShopBadge(hasPaidOrder);
     document.getElementById('account-provider-gold').textContent = gold === true ? 'Đã có Gold' : gold === false ? 'Chưa có Gold' : 'Chưa xác minh';
     document.getElementById('account-provider-package').textContent = lookupResult?.package_name || 'Chưa có dữ liệu';
     const packageExpiry = new Date(lookupResult?.expires_at || '');
     document.getElementById('account-provider-expiry').textContent = Number.isFinite(packageExpiry.getTime()) ? new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(packageExpiry) : 'Chưa có dữ liệu';
     document.getElementById('account-provider-note').textContent = gold === true ? 'Theo Uplocket, tài khoản đã có Gold; chưa xác nhận thuê bao chính thức từ Locket. Hồ sơ tải là bản DNS chung.' : gold === false ? 'Uplocket chưa ghi nhận Gold cho tài khoản này. Bạn có thể tải hồ sơ DNS chung ngay tại đây; hồ sơ không cấp hoặc kích hoạt gói Gold.' : lookupMessage || 'Chưa đủ dữ liệu để xác định Gold. Bạn vẫn có thể tải hồ sơ DNS chung tại đây; tải hồ sơ không thay đổi trạng thái Gold.';
-    document.getElementById('account-lookup-retry').hidden = hasOrder !== null && (!lookupMessage || selectedPlan !== plans.restore);
+    document.getElementById('account-lookup-retry').hidden = hasPaidOrder !== null && (!lookupMessage || selectedPlan !== plans.restore);
     const primary = document.getElementById('account-primary-action');
     primary.href = './AnhhPhuongg.mobileconfig';
     primary.download = 'AnhhPhuongg.mobileconfig';
@@ -506,10 +509,10 @@
     } else if (lookupEnabled) {
       lookupMessage = 'Chưa kết nối được Uplocket. Bạn có thể thử tra cứu lại.';
     }
-    const hasOrder = typeof orders.value?.has_order === 'boolean' ? orders.value.has_order : null;
+    const hasPaidOrder = typeof orders.value?.has_order === 'boolean' ? orders.value.has_order : null;
     accountInput.readOnly = true;
     document.getElementById('account-username').textContent = '@' + account.username;
-    showAccountDetails(hasOrder);
+    showAccountDetails(hasPaidOrder);
     document.getElementById('account-profile').href = account.url;
     form.hidden = true;
     modal.classList.add('has-result');
