@@ -1,10 +1,10 @@
 @font-face{font-family:Fredoka;font-weight:300 700;font-style:normal;font-display:swap;src:url('./uplocket/fredoka-latin.woff2') format('woff2')}
-body{font-family:Nunito,Manrope,sans-serif}
+body{font-family:var(--font-ui)}
 
 /* --- HERO SECTION --- */
 .hero{max-width:1400px}
 .collage{height:580px;max-width:1180px;transform-style:preserve-3d;transform:perspective(1200px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-origin:50% 48%;transition:transform .52s cubic-bezier(.2,.75,.25,1);will-change:transform}
-.hero h1{display:flex;align-items:center;justify-content:center;gap:17px;font-family:Fredoka,Nunito,sans-serif;font-size:62px;font-weight:600;letter-spacing:-2px}
+.hero h1{display:flex;align-items:center;justify-content:center;gap:17px;font-family:var(--font-ui);font-size:62px;font-weight:600;letter-spacing:-2px}
 .hero h1>img{width:65px;height:65px;border-radius:17px}
 .hero h1 span:after{display:none}
 .hero-copy>p{font-size:19px;font-weight:900;color:#918b7b;margin-top:18px}
@@ -106,7 +106,7 @@ body{font-family:Nunito,Manrope,sans-serif}
 .frame-label{margin-top:14px}
 .frame-library{border-top:1px solid #d7c4a54d;padding-top:30px}
 .frame-library-head{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:23px}
-.frame-library h3{font-size:22px;font-family:Nunito,Manrope,sans-serif;letter-spacing:-.8px}
+.frame-library h3{font-size:22px;font-family:var(--font-ui);letter-spacing:-.8px}
 .frame-library p{font-size:11px;color:#91795b;margin-top:7px}
 .frame-search{display:block;width:280px;max-width:100%;font-size:12px;background:#fff8e9;border:1px solid #d9c8a9;border-radius:40px;padding:12px 16px;outline-offset:3px}
 .frame-gallery{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
