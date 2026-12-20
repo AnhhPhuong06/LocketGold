@@ -1,0 +1,12 @@
+﻿
+.winter{position:absolute;top:59px;width:100%;height:34px;pointer-events:none;z-index:7}
+.snow{position:absolute;inset:0 0 auto;height:640px;overflow:hidden;pointer-events:none;z-index:7}
+.snow i{position:absolute;background:#fffc;border-radius:50%;width:6px;height:6px;box-shadow:0 1px 4px #735f5966;animation:fall 10s linear infinite}
+@keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(650px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+@media(max-width:760px){
+.holiday .bff,.holiday .tiny-heart{display:none!important}.ornaments{position:absolute;top:156px;left:50%;width:320px;transform:translateX(-50%);pointer-events:none;z-index:7;font-size:47px;display:grid;grid-template-columns:1fr auto;row-gap:40px}
+}
+@media(min-width:761px){.ornaments{display:none}}
+.motion-paused .snow i{animation-play-state:paused}
+.winter{left:0}.ornaments{text-align:left;max-width:96vw}
