@@ -80,13 +80,16 @@
   document.getElementById('account-lookup-notice').hidden = !lookupEnabled;
   if (lookupEnabled) document.getElementById('account-disclaimer').textContent = 'Username được gửi đến Uplocket để tra cứu khi bạn nhấn kiểm tra. Chỉ các trường hiển thị công khai được trả về. Trạng thái từ Uplocket không phải xác nhận thuê bao chính thức từ Locket; không kích hoạt hoặc mua gói tại bước này.';
   const plans = {
-    trial: { name: 'Gói dùng thử', duration: '2 ngày · theo nội dung tham khảo', price: 'Miễn phí' },
-    year: { name: 'UpLocket 1 năm', duration: '1 năm', price: '20.000đ' },
-    lifetime: { name: 'Locket Gold trọn đời', duration: 'Theo điều kiện Uplocket', price: '30.000đ' },
+    trial: { name: 'Gói dùng thử', duration: '3 ngày', price: 'Miễn phí' },
+    year: { name: 'Locket Gold 1 Năm', duration: '1 năm', amount: 79000 },
+    lifetime: { name: 'Locket Gold Vĩnh Viễn', duration: 'Vĩnh viễn', amount: 89000 },
     restore: { name: 'Cài lại hồ sơ DNS', duration: 'Tra cứu gói hiện có tại Uplocket', price: 'Tra cứu' }
   };
   let returnFocus = null;
   let account = null;
+  for (const plan of [plans.year, plans.lifetime]) {
+    plan.price = plan.amount.toLocaleString('vi-VN') + 'đ';
+  }
   let selectedPlan = plans.year;
   let lookupController = null;
   let lookupResult = null;
@@ -136,11 +139,14 @@
     const profiles = window.LocketPublicProfiles;
     const cached = profiles && Object.prototype.hasOwnProperty.call(profiles, account.username) ? profiles[account.username] : null;
     const profile = lookupResult ? { displayName: lookupResult.name, avatar: lookupResult.avatar || cached?.avatar, checkedAt: lookupResult.checked_at } : cached;
-    document.getElementById('account-payment').hidden = selectedPlan !== plans.year;
+    document.getElementById('account-payment').hidden = !selectedPlan.amount;
     document.getElementById('payment-memo').value = ('UPLOCKET ' + account.username).slice(0, 50);
-    if (selectedPlan === plans.year) {
+    if (selectedPlan.amount) {
+      document.querySelector('#account-payment h3').textContent = selectedPlan.name + ' · ' + selectedPlan.price;
+      document.getElementById('qr-amount').textContent = selectedPlan.price;
+      paymentQR.alt = 'QR Vietcombank ' + selectedPlan.price + ' cho ' + selectedPlan.name;
       const qr = new URL('https://img.vietqr.io/image/970436-1032313945-compact2.png');
-      qr.search = new URLSearchParams({ amount: '20000', addInfo: document.getElementById('payment-memo').value, accountName: 'TA ANH PHUONG' }).toString();
+      qr.search = new URLSearchParams({ amount: String(selectedPlan.amount), addInfo: document.getElementById('payment-memo').value, accountName: 'TA ANH PHUONG' }).toString();
       paymentQRError.hidden = true;
       paymentQR.hidden = false;
       paymentQR.src = qr.href;
