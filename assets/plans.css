@@ -1,0 +1,29 @@
+﻿#pricing{width:min(1060px,calc(100% - 16px));max-width:none}
+#pricing .price-grid{align-items:stretch;gap:24px}
+#pricing .gold-plan{background:#fff6df;color:#241a06;border:0;border-radius:40px;padding:25px 24px 24px;font-family:Nunito,sans-serif;min-width:0;min-height:0}
+.gold-plan .price-kicker{top:-14px;font:800 12px/20px Nunito,sans-serif;background:#1c1300;color:white;padding:5px 14px}
+.plan-head,.platforms,.bonus-apps,.bonus-apps span{display:flex;align-items:center}
+.plan-head{gap:12px}
+.plan-head img{border-radius:12px;box-shadow:0 5px 10px #84570030}
+.gold-plan h3{margin:0 0 5px;min-height:0;font:800 18px/23px Nunito,sans-serif;letter-spacing:-.45px}
+.platforms{gap:4px}
+.platforms span,.bonus-apps span{border-radius:20px;background:#271b0012}
+.platforms span{padding:1px 9px;font:700 13px/20px Nunito,sans-serif}
+.plan-cost{font:750 48px/56px Nunito,sans-serif;letter-spacing:-1.7px;margin:15px 0 16px}
+.plan-cost sup{vertical-align:top;font:800 22px/36px Nunito,sans-serif;margin-left:2px}
+.bonus-label{color:#786f5e;text-transform:uppercase;font:800 10px/14px Nunito,sans-serif;letter-spacing:.65px;margin-bottom:9px}
+.bonus-apps{flex-wrap:wrap;gap:6px 5px;padding-bottom:18px;border-bottom:1px dashed #ead5a3}
+.bonus-apps span{padding:3px 8px 3px 3px;gap:4px;font:700 12px/18px Nunito,sans-serif;letter-spacing:-.2px}
+.bonus-apps img{border-radius:50%;width:18px;height:18px}
+.gold-plan .price-features{font:700 16px/23px Nunito,sans-serif;letter-spacing:-.28px;margin:17px 0 22px}
+.gold-plan .price-features li{align-items:center}
+.gold-plan .price-features li+li{margin-top:10px}
+.gold-plan .price-features li:before{background:#ffb000;flex:0 0 20px;height:20px;color:#211700;font-size:13px}
+.gold-plan .button{border:0;border-radius:32px;background:white;font:800 16px Nunito,sans-serif;cursor:pointer}
+.gold-plan .button:hover{background:#ffb000}
+@media(max-width:960px){
+ #pricing .price-grid{grid-template-columns:1fr;max-width:380px;margin:auto;gap:38px}
+}
+@media(max-width:335px){#pricing .gold-plan{padding-inline:18px}}
+
+body:has(.gold-plan.in-view) .mobile-download{display:none!important}

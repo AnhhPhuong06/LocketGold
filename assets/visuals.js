@@ -440,3 +440,10 @@
   document.getElementById('frame-library').hidden = false;
   selectFrame(frames[0]); renderFrames();
 }());
+
+if ('IntersectionObserver' in window) {
+  const planVisibility = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
+  });
+  document.querySelectorAll('.gold-plan').forEach(card => planVisibility.observe(card));
+}
