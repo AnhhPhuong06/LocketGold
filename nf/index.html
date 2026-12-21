@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Mở trang Netflix của Uplocket hoặc xem cách kết nối tài khoản Netflix của bạn với TV.">
+  <title>Netflix · AnhhPhuongg</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nf.css?v=1">
+  <script defer src="../assets/nf.js?v=1"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><div class="posters"></div><div class="lights"></div><div class="snow"></div></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="device" viewBox="0 0 24 24"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="M7 19h6m-3-4v4"/><rect x="15" y="10" width="7" height="11" rx="1.5" fill="var(--tab)"/></symbol>
+    <symbol id="tv" viewBox="0 0 24 24"><path d="m7 2 5 5 5-5"/><rect x="2" y="7" width="20" height="14" rx="3"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><path d="M21 8a6 6 0 0 1-8 5.65L5.5 21H2v-4l7.4-7.3A6 6 0 1 1 21 8Z"/><circle cx="16" cy="7" r="1"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="url" viewBox="0 0 24 24"><path d="M8 12h8m-6 5H7a5 5 0 0 1 0-10h3m4 0h3a5 5 0 0 1 0 10h-3"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="../" aria-label="Trang chủ AnhhPhuongg"><img src="../assets/uplocket/index/appicons/icon-9.png" width="26" height="26" alt="">Locket</a>
+    <h1>Netflix</h1>
+    <a class="return" href="../">← Trang chủ</a>
+  </header>
+  <main>
+    <section class="panel" aria-label="Chọn thiết bị">
+      <div class="switch" role="group" aria-label="Thiết bị">
+        <a href="#mac-dinh" aria-controls="mac-dinh" aria-current="true"><svg aria-hidden="true"><use href="#device"/></svg>Mặc định</a>
+        <a href="#tv-netflix" aria-controls="tv-netflix"><svg aria-hidden="true"><use href="#tv"/></svg>Netflix TV</a>
+      </div>
+      <section id="mac-dinh" class="mode">
+        <ol>
+          <li>Nhấn nút đỏ để mở <b>Uplocket</b>.</li>
+          <li>Kiểm tra trạng thái dịch vụ và số lượt còn lại trên trang Uplocket.</li>
+          <li>Chỉ dùng tài khoản được phép truy cập.</li>
+        </ol>
+        <a class="primary" href="https://nf.uplocket.io.vn/?ref=locket" target="_blank" rel="noopener noreferrer">Mở trang Uplocket<svg aria-hidden="true"><use href="#go"/></svg></a>
+        <p class="destination">Mở trong thẻ mới <strong>nf.uplocket.io.vn ↗</strong></p>
+      </section>
+      <section id="tv-netflix" class="mode">
+        <ol>
+          <li>Mở ứng dụng Netflix trên TV và chọn <b>Đăng nhập</b>.</li>
+          <li>Quét mã QR trên TV hoặc mở trang Netflix bằng nút bên dưới.</li>
+          <li>Nhập mã trên TV tại Netflix rồi xác nhận thiết bị.</li>
+        </ol>
+        <a class="primary" href="https://www.netflix.com/tv2" target="_blank" rel="noopener noreferrer">Kết nối TV tại Netflix<svg aria-hidden="true"><use href="#go"/></svg></a>
+        <p class="destination">Mở trong thẻ mới <strong>netflix.com/tv2 ↗</strong></p>
+      </section>
+    </section>
+    <ul class="notes">
+      <li><svg aria-hidden="true"><use href="#key"/></svg>Trang này không yêu cầu mật khẩu Netflix.</li>
+      <li><svg aria-hidden="true"><use href="#shield"/></svg>Giữ kín mã xác nhận và liên kết đăng nhập.</li>
+      <li><svg aria-hidden="true"><use href="#url"/></svg><a href="https://help.netflix.com/vi/node/311830241325668" target="_blank" rel="noopener noreferrer">Hướng dẫn đăng nhập của Netflix ↗</a></li>
+    </ul>
+    <footer><a href="../">© AnhhPhuongg · Locket Gold</a><a href="../#pricing">Bảng giá ↗</a></footer>
+  </main>
+</body>
+</html>

@@ -52,3 +52,19 @@ button,input,textarea,select {font-family:var(--font-ui)}
   .header .nav-cta {padding-inline:12px;font-size:13px}
   .header .brand {font-size:22px}
 }
+
+.header .nav a.nf-link {display:inline-flex;align-items:center;gap:6px;border-radius:40px;color:white;background:#161516;padding:7px 15px;font-weight:700}
+.nf-link span {color:#ff2635;font:1000 15px/1 Nunito,sans-serif}
+.header .nav a.nf-link:hover {background:#352127}
+@media(min-width:761px) and (max-width:900px){
+  .hero-shell .header {gap:10px;padding-inline:14px}
+  .header .nav a.nf-link {padding-inline:10px}
+}
+@media(max-width:760px){
+  .header .nav.open .nf-link {justify-content:center;margin-top:4px;min-height:44px}
+}
+@media(min-width:1081px) and (max-width:1200px) {
+  .hero-shell .header {gap:14px}
+  .hero-shell .nav {gap:10px}
+  .hero-shell .header .nav a,.hero-shell .header .nav-cta {font-size:16px}
+}
