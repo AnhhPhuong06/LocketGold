@@ -26,8 +26,36 @@
   });
   const paymentQR = document.getElementById('account-payment-qr');
   const paymentQRError = document.getElementById('payment-qr-error');
-  paymentQR.addEventListener('error', function () { paymentQR.hidden = true; paymentQRError.hidden = false; });
-  paymentQR.addEventListener('load', function () { paymentQR.hidden = false; paymentQRError.hidden = true; });
+  const qrLink = document.getElementById('account-payment-qr-open');
+  const qrCaption = qrLink.closest('figcaption');
+  let qrJob;
+  function clearPaymentQR() {
+    qrJob = null;
+    if (qrLink.hasAttribute('href')) URL.revokeObjectURL(qrLink.href);
+    qrLink.removeAttribute('href');
+    paymentQR.removeAttribute('src');
+    qrCaption.hidden = paymentQR.hidden = paymentQRError.hidden = true;
+  }
+  function qrFailed() {
+    clearPaymentQR();
+    paymentQRError.hidden = false;
+  }
+  paymentQR.addEventListener('error', qrFailed);
+  function showPaymentQR(data) {
+    if (qrJob?.memo === data.memo) return;
+    clearPaymentQR();
+    const job = qrJob = {memo:data.memo};
+    try {
+      const payload = LocketVietQR.payload(data.qr, data.amount, data.memo);
+      LocketVietQR.png(payload, blob => {
+        if (job !== qrJob) return;
+        if (!blob) return qrFailed();
+        paymentQR.alt = 'VietQR Liobank · '+selectedPlan.price+' · '+data.memo;
+        paymentQR.src = qrLink.href = URL.createObjectURL(blob);
+        paymentQR.hidden = qrCaption.hidden = false;
+      });
+    } catch { qrFailed(); }
+  }
   const memo = document.getElementById('payment-memo');
 
   const modal = document.getElementById('account-modal');
@@ -129,8 +157,7 @@
     badge.textContent = 'Nâng cấp Locket Gold';
     for (const id of ['start-picker','pay-view','order-panel','order-key','pay-clock','account-payment','pay-retry']) get(id).hidden = true;
     get('order-key').value = '';
-    paymentQR.removeAttribute('src');
-    get('account-payment-qr-open').removeAttribute('href');
+    clearPaymentQR();
     get('order-copy').textContent = 'Sao chép khóa tra cứu';
     orderButton.disabled = false;
     get('pay-refresh').disabled = false;
@@ -165,17 +192,15 @@
     const paying = data.state==='pending' && data.amount>0;
     const seconds = Math.max(0,Math.ceil((data.qr_until-data.server_time)/1000));
     if(paying && seconds>0){
-      const qr = new URL(data.qr);
-      if(qr.origin!=='https://img.vietqr.io'||qr.pathname!=='/image/970436-1032313945-compact2.png'||
-          qr.searchParams.get('amount')!==String(data.amount)||qr.searchParams.get('addInfo')!=='LG'+data.code||
-          data.memo!=='LG'+data.code)throw Error('Không thể xác minh mã thanh toán.');
-      qr.pathname=qr.pathname.replace('-compact2.png','-qr_only.png');
-      if(paymentQR.src!==qr.href){
-        paymentQRError.hidden=true; paymentQR.hidden=false;
-        paymentQR.alt='VietQR · '+selectedPlan.price+' · '+data.memo;
-        paymentQR.src=qr.href;
-        get('account-payment-qr-open').href=qr.href;
+      const qr = data.qr;
+      if(qr?.bin!==get('pay-name').dataset.bin || qr.bank!==get('pay-name').textContent ||
+         qr.accountNumber!==get('pay-bank').textContent || qr.accountName!==get('pay-owner').textContent ||
+         data.memo!=='LG'+data.code) {
+        clearPaymentQR();
+        get('account-payment').hidden = true;
+        throw Error('Thông tin chuyển khoản không khớp. Vui lòng tải lại trang trước khi thanh toán.');
       }
+      showPaymentQR(data);
       memo.textContent=data.memo;
       get('qr-amount').textContent=selectedPlan.price;
       get('qr-amount').dataset.raw=String(data.amount);
@@ -194,8 +219,7 @@
     get('order-key').value=current.key;
     const qrActive=paying && seconds>0;
     if(!qrActive) {
-      paymentQR.removeAttribute('src');
-      get('account-payment-qr-open').removeAttribute('href');
+      clearPaymentQR();
       memo.textContent='';
     }
     get('account-payment').hidden=clock.hidden=!qrActive;

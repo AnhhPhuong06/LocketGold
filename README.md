@@ -1,6 +1,6 @@
-## Gói năm và chuyển khoản
+## Thanh toán bằng VietQR
 
-**20.000đ/năm**. Vietcombank · **Tạ Anh Phương** · **1032313945**. Nội dung chuyển khoản: `UPLOCKET <username>`, hiển thị sau khi nhập link. Đối soát, cấp gói và xác nhận ngày bắt đầu thủ công. Chưa có tích hợp ngân hàng, quản lý đơn hoặc gia hạn tự động.
+**79.000đ/năm** hoặc **89.000đ vĩnh viễn**. Liobank · **TA ANH PHUONG** · **260288889999**. Trình duyệt tạo VietQR từ số tiền và mã riêng của đơn (LG kèm 16 ký tự). Chỉ xác nhận khi đã đối chiếu giao dịch với sao kê. Đơn chờ thanh toán và gói dùng thử không được tính là đã mua Gold.
 
 `UpLocket.mobileconfig` và `UpLocket-CA.cer` là hồ sơ và chứng chỉ mới từ người dùng. Hồ sơ chưa ký số, vẫn dùng token DNS riêng của bản gốc; chưa xác minh hỗ trợ mọi tài khoản. Tệp tải công khai, chưa chặn tải theo thanh toán hay tự thu hồi sau 1 năm. Metadata: `assets/uplocket-profile-info.json`. Phần này thay thế mô tả giá và việc không thu tiền trong tài liệu cũ bên dưới.
 
@@ -38,7 +38,7 @@ node --test tests/referral-core.test.cjs
 
 ## Nội dung
 
-- Bảng giá tham khảo từ Uplocket: dùng thử miễn phí, 1 năm 20.000đ, trọn đời 30.000đ. Nút chọn mở cửa sổ nhập link, hiển thị gói đã chọn và kiểm tra định dạng HTTPS của link `locket.cam`. Thẻ kết quả có tên/ảnh từ dịch vụ tra cứu, gói vừa chọn, giá/thời hạn tham khảo, trạng thái/gói/hạn theo Uplocket và phần mở rộng thông tin hồ sơ DNS. Dữ liệu chưa được nguồn trả về vẫn hiển thị “Chưa có dữ liệu” hoặc “Chưa xác minh”; thời hạn gói vừa chọn không được dùng để tự suy ra hạn Gold. Ảnh công khai cục bộ được dùng dự phòng khi có; tài khoản không có ảnh dùng chữ viết tắt. Website không thu tiền, nhận đơn hoặc cấp Gold. Khi bấm kiểm tra, username được gửi đến Uplocket qua API trung gian; trình duyệt không lưu bền vững link nhập. Giá và điều kiện cần xác nhận tại bên cung cấp; tên gói trọn đời không phải cam kết từ Locket.
+- Khách chọn gói dùng thử, 1 năm hoặc vĩnh viễn và nhập username hoặc link `locket.cam`. Trạng thái đơn được kiểm tra riêng với cửa hàng. Dữ liệu hồ sơ công khai từ dịch vụ tra cứu không dùng để xác nhận thanh toán.
 - Điện thoại và ảnh nổi minh họa trên đầu trang; không phải ảnh chụp ứng dụng thực tế.
 - Xem thử ba màu khung và nhấn ảnh để đổi khoảnh khắc; không thay đổi ứng dụng Locket.
 - Đã tích hợp ảnh, sticker, app icon và logo đã tải từ Uplocket; điện thoại có thể đổi ảnh bằng nút và tự chuyển khi bật chuyển động. Có nút tạm dừng và hỗ trợ giảm chuyển động.

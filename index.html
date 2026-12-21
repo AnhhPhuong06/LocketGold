@@ -19,7 +19,9 @@
   <script src="./assets/locket-account-4bb25ac311.js" defer></script>
   <script src="./assets/public-profiles.js?v=1" defer></script>
   <script src="./assets/lookup-config.js?v=1" defer></script>
-  <script src="./assets/landing.js?v=25" defer></script>
+  <script src="./assets/qrcode-generator.min.js?v=2.0.4" defer></script>
+  <script src="./assets/vietqr.js?v=1" defer></script>
+  <script src="./assets/landing.js?v=26" defer></script>
   <script src="./assets/uplocket/lenis.min.js" defer></script>
   <script src="./assets/uplocket/frames.js" defer></script>
   <script src="./assets/visuals.js?v=22" defer></script>
@@ -270,18 +272,18 @@
           <div id="account-payment" hidden>
             <p class="pay-intro">Mở app ngân hàng, quét QR hoặc chuyển khoản theo thông tin bên dưới.</p>
             <figure class="qr-block">
-              <img id="account-payment-qr" alt="Mã QR chuyển khoản Vietcombank" width="240" height="240" referrerpolicy="no-referrer" hidden>
+              <img id="account-payment-qr" alt="Mã QR chuyển khoản Liobank" width="240" height="240" hidden>
               <p id="payment-qr-error" role="status" hidden>Chưa tải được QR. Bạn có thể chuyển khoản theo thông tin bên dưới.</p>
-              <figcaption>Thanh toán trên chính điện thoại này? Chụp màn hình mã QR hoặc <a id="account-payment-qr-open" target="_blank" rel="noopener noreferrer">mở ảnh QR</a> để lưu, rồi chọn ảnh trong app ngân hàng.</figcaption>
+              <figcaption hidden>Thanh toán trên chính điện thoại này? Chụp màn hình mã QR hoặc <a id="account-payment-qr-open" target="_blank" rel="noopener noreferrer">mở ảnh QR</a> để lưu, rồi chọn ảnh trong app ngân hàng.</figcaption>
             </figure>
             <dl class="pay-details">
-              <div><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
-              <div><dt>Số tài khoản</dt><dd><span id="pay-bank">1032313945</span><button type="button" data-transfer="pay-bank" aria-label="Sao chép số tài khoản">Sao chép</button></dd></div>
-              <div><dt>Chủ tài khoản</dt><dd>TẠ ANH PHƯƠNG</dd></div>
+              <div><dt>Ngân hàng</dt><dd id="pay-name" data-bin="963369">Liobank</dd></div>
+              <div><dt>Số tài khoản</dt><dd><span id="pay-bank">260288889999</span><button type="button" data-transfer="pay-bank" aria-label="Sao chép số tài khoản">Sao chép</button></dd></div>
+              <div><dt>Chủ tài khoản</dt><dd id="pay-owner">TA ANH PHUONG</dd></div>
               <div><dt>Số tiền</dt><dd><strong id="qr-amount"></strong><button type="button" data-transfer="qr-amount" aria-label="Sao chép số tiền">Sao chép</button></dd></div>
               <div><dt>Nội dung</dt><dd><code id="payment-memo"></code><button type="button" data-transfer="payment-memo" aria-label="Sao chép nội dung chuyển khoản">Sao chép</button></dd></div>
             </dl>
-            <p class="pay-reminder">Giữ nguyên nội dung để cửa hàng đối soát. Chỉ chuyển sau khi người bán xác nhận tài khoản được hỗ trợ.</p>
+            <p class="pay-reminder">Chỉ chuyển sau khi cửa hàng xác nhận hỗ trợ tài khoản. Kiểm tra tên người nhận và giữ nguyên nội dung. Nếu đã chuyển, đừng chuyển lại.</p>
           </div>
           <p id="order-note" role="status"></p>
           <div id="pay-summary"></div>
