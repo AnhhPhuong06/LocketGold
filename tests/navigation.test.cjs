@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const base = new URL('https://anhhphuong06.github.io/LocketGold/');
-const pages = ['index.html','tool.html','android/index.html','capcut/index.html','nf/index.html','install-guide/index.html',
+const pages = ['index.html','tool.html','android/index.html','nf/index.html','install-guide/index.html',
   'tuy-chinh/index.html','shop/index.html','gioi-thieu/index.html','lien-he/index.html',
   'dieu-khoan/index.html','chinh-sach-bao-mat/index.html'];
 const html = new Map(pages.map(p => [p, fs.readFileSync(path.join(root, p), 'utf8')]));
