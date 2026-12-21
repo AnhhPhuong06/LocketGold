@@ -18,6 +18,7 @@
     .download .actions{margin-top:0}
     ol{padding-left:22px;margin-bottom:0}
     li+li{margin-top:10px} li,code{overflow-wrap:anywhere} code{font-size:14px} details{margin-top:14px} summary{font-weight:700;cursor:pointer}
+    #root-ca{scroll-margin-top:16px} #root-ca p+p,#root-ca details p{margin-top:12px} #root-ca summary{padding:12px 14px;background:#fff2d1;border-radius:15px} #root-ca .actions a{background:#2a200e;color:white;text-align:center}
     .help{display:inline-block;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
     @media(max-width:760px){
       .heading{margin:32px auto 24px}
@@ -40,7 +41,7 @@
       <h1>DNS cho CapCut</h1>
       <p>Dùng Cloudflare DNS qua HTTPS cho capcut.com và các tên miền con.</p>
     </div>
-    <section class="download" aria-label="Tải hồ sơ">
+    <section id="dns" class="download" aria-label="Tải hồ sơ">
       <img src="./qr.svg" width="148" height="148" alt="Quét mã bằng iPhone để mở trang tải này">
       <div>
         <div class="actions">
@@ -49,21 +50,41 @@
         </div>
         <small>5,4 KB · Chứng chỉ tự ký · Có thể gỡ bỏ</small>
         <p>Hồ sơ thay đổi cách tra cứu tên miền. Hồ sơ không sửa tệp trong ứng dụng hay kích hoạt CapCut Pro.</p>
+        <a class="help" href="#root-ca">Xem bản thử nghiệm có Root CA ↓</a>
       </div>
     </section>
     <section>
-      <h2>Cài đặt trên iPhone</h2>
+      <h2>Cài bản DNS mặc định trên iPhone</h2>
       <ol>
         <li>Mở trang này bằng Safari trên iPhone và chọn <b>Tải hồ sơ DNS</b>. Nếu Safari lưu tệp, mở <b>Tệp → Tải về</b> và chạm vào <b>CapCut-DNS-AnhhPhuongg06.mobileconfig</b>.</li>
         <li>Khi iPhone báo đã tải hồ sơ, vào <b>Cài đặt → Hồ sơ đã tải về</b> trong vòng 8 phút.</li>
         <li>Kiểm tra tên <b>CapCut DNS - @anhhphuongg06</b>, cấu hình DNS và chứng chỉ công khai <b>AnhhPhuongg Profile Signing</b>. Chỉ chọn <b>Cài đặt</b> khi bạn đã xác minh nguồn và đồng ý với các thay đổi.</li>
       </ol>
-      <p>iPhone có thể hiển thị “Chưa xác minh” do hồ sơ dùng chứng chỉ tự ký. Hồ sơ không chứa chứng chỉ CA gốc và không yêu cầu bạn bật tin cậy SSL.</p>
+      <p>iPhone có thể hiển thị “Chưa xác minh” do hồ sơ dùng chứng chỉ tự ký. Bản mặc định không chứa chứng chỉ CA gốc và không yêu cầu bạn bật tin cậy SSL.</p>
       <details><summary>Thông tin đối chiếu tệp</summary>
         <p>Máy chủ DNS<br><code>https://cloudflare-dns.com/dns-query</code></p>
         <p>SHA-256<br><code>5d834988bb91090cf7ad1e0c9c5ae5e12f78ca9dd513e8b6a79873bce133be88</code></p>
       </details>
       <a class="help" href="https://support.apple.com/vi-vn/102400" target="_blank" rel="noopener noreferrer">Hướng dẫn của Apple ↗</a>
+    </section>
+    <section id="root-ca" aria-labelledby="test-title">
+      <h2 id="test-title">Bản thử nghiệm có Root CA</h2>
+      <p>Bản này dành cho người muốn kiểm tra cách iPhone hiển thị chứng chỉ gốc. Nếu chỉ cần DNS, hãy dùng bản mặc định ở trên.</p>
+      <p><strong>Không cần bật tin cậy SSL.</strong> Quyền này áp dụng cho thiết bị, không giới hạn ở capcut.com. Khóa riêng của CA thử nghiệm không được lưu.</p>
+      <details>
+        <summary>Xem thông tin và tải bản thử nghiệm</summary>
+        <p>Chỉ thử trên thiết bị của bạn. Hồ sơ gồm DNS Cloudflare và <b>AnhhPhuongg Test Root CA</b>. Chứng chỉ thử nghiệm hết hạn ngày 20/01/2027.</p>
+        <p>Dấu vân tay SHA-256 của chứng chỉ gốc<br><code>eb3639cc004d8aa8f8e5545fedb466754b11693c90d7db7606510d55e12854ab</code></p>
+        <p>SHA-256 của hồ sơ<br><code>f0d65a30b59336dcaa3b935d8aafe1936807f1edf492b62cfbaccb76b9099074</code></p>
+        <div class="actions">
+          <a href="./CapCut-DNS-Test-Root-CA.mobileconfig" download="CapCut-DNS-Test-Root-CA.mobileconfig">Tải DNS + Root CA thử nghiệm ↓</a>
+        </div>
+        <ol>
+          <li>Kiểm tra tên <b>CapCut DNS + Root CA (thử nghiệm)</b> và dấu vân tay chứng chỉ trước khi cài.</li>
+          <li>Để xem chứng chỉ, vào <b>Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</b>. Giữ công tắc ở trạng thái tắt.</li>
+          <li>Sau khi kiểm tra, vào <b>Cài đặt chung → VPN &amp; Quản lý thiết bị</b>, chọn đúng hồ sơ thử nghiệm và gỡ bỏ.</li>
+        </ol>
+      </details>
     </section>
   </main>
   <footer>
