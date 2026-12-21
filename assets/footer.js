@@ -5,6 +5,7 @@
   function revealFrames() { frames.hidden = false; }
   document.querySelectorAll('a[href="#frames"]').forEach(link => link.addEventListener('click', revealFrames));
   function syncFrames() {
+    if (!frames) return;
     frames.hidden = location.hash !== '#frames';
     if (!frames.hidden) requestAnimationFrame(() => frames.scrollIntoView({behavior:'instant'}));
   }
@@ -38,6 +39,7 @@
     if (/chua len|chua co|chuyen|thanh toan|nhan tien|tra cuu|ma don|qr/.test(text)) return 'Dùng khóa tra cứu ở mục “Tra cứu đơn” để kiểm tra. Đã nhận tiền nghĩa là đang chờ cửa hàng giao gói. Nếu đã chuyển tiền, đừng chuyển thêm.';
     if (/gia han|het han/.test(text)) return 'Kiểm tra ngày hết hạn trong mục “Tra cứu đơn”. Khi đặt gói mới, chọn ngày bắt đầu sau ngày hết hạn gói cũ.';
     if (/gia|bao nhieu|goi|dung thu/.test(text)) return 'Dùng thử miễn phí 3 ngày. Gói 1 năm giá 79.000đ. Gói vĩnh viễn giá 89.000đ.';
+    if (/android|apk|32 bit|64 bit/.test(text)) return 'Chọn App Android, kiểm tra phiên bản máy và nguồn tải. Ứng dụng do Uplocket cung cấp, hãy xác nhận gói của bạn được hỗ trợ trước khi mua.';
     if (/dns|cai|ho so/.test(text)) return 'Mở trang bằng Safari trên iPhone, chọn “Cài lại DNS” và kiểm tra tài khoản. Đọc kỹ thông tin hồ sơ trước khi cài. Cài DNS không tự kích hoạt Gold.';
     if (/khung|vien/.test(text)) return 'Chọn “Đổi khung viền” dưới bảng giá, tìm khung, sau đó chọn “Tải khung PNG”.';
     if (/lien he|ho tro|zalo/.test(text)) return 'Bấm biểu tượng tai nghe để mở mục liên hệ. Đừng chia sẻ mã đơn hoặc thông tin ngân hàng ở nơi công khai.';

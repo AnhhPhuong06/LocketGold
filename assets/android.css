@@ -1,0 +1,100 @@
+html {scroll-padding-top:94px}
+.header {position:sticky;top:0;background:#fffbf1f2;backdrop-filter:blur(12px);margin:0 auto}
+.header .nav a[aria-current] {color:#865000}
+.android {width:min(832px,100% - 48px);margin:auto;color:#1c1300;font:650 16px/1.45 var(--font-ui)}
+.android :is(h1,h2,h3) {font-weight:700;letter-spacing:-.03em}
+.android a:not(.button) {text-decoration:underline;text-underline-offset:3px;color:#965600}
+.android h2 {font-size:32px;margin-bottom:15px}
+.android h3 {font-size:18px;margin-bottom:5px}
+.android section+section {margin-top:96px}
+.android .intro {padding-top:70px;text-align:center}
+.intro .eyebrow {font:700 12px/20px var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:#877966;margin-bottom:8px}
+.intro h1 {font-size:46px;line-height:1.12}
+.intro .lead {font-size:20px;line-height:1.4;max-width:630px;margin:16px auto 0}
+.download-box {display:flex;align-items:center;gap:20px;max-width:640px;margin:38px auto 0;text-align:left;background:#fff;padding:20px;border:1px solid #f6dfb5;border-radius:28px}
+.download-box img {border:1px solid #f6dfb5;border-radius:18px;flex:none}
+.download-box>div {display:flex;flex-direction:column;align-items:start}
+.download-box .scan-title {font-size:20px;margin-bottom:9px}
+.version {order:1;color:#766958;font-size:14px;margin-bottom:8px}
+.download-button {order:2;font-weight:700}
+.download-button svg {display:none}
+.alternate {order:3;font-size:14px;margin-top:6px}
+.source {color:#7e705d;font-size:14px;margin-top:12px}
+.android .features {margin-top:42px}
+.tiles,.steps {display:grid;gap:14px}
+.tiles {grid-template-columns:1fr 1fr}
+.tiles article,.steps li,.shop {background:#fff6df;padding:16px 18px;border-radius:40px}
+.steps {padding:0;list-style:none;counter-reset:step;margin:0}
+.steps li {position:relative;counter-increment:step;padding-left:70px;border-radius:20px}
+.steps li::before {content:counter(step);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:#ffb000}
+.brands {display:grid;grid-template-columns:repeat(3,1fr);background:#fff2ce;border-radius:14px;padding:4px;margin-top:14px}
+.brands button {padding:10px 4px;border-radius:11px;background:transparent;line-height:1.4;font-weight:700}
+.brands button[aria-pressed=true] {background:white;box-shadow:0 2px 7px #70410022}
+.brand-guide {padding:14px 16px;background:#fffbf1;margin-top:10px;border-radius:15px}
+.questions details {border:1px solid #f6dfb5;background:#fffdf7;border-radius:18px;padding:0 18px;margin-top:10px}
+.questions summary {padding:15px 0;cursor:pointer;font-weight:700}
+.questions details p {margin-bottom:16px}
+.checksum {display:flex;flex-direction:column;gap:4px;margin:14px 0}
+.checksum code {overflow-wrap:anywhere;font:14px/1.5 monospace}
+.file-check {display:grid;gap:10px;max-width:100%;padding:12px;background:#fff3d3;border-radius:15px}
+.file-check input {width:100%;min-width:0;font-size:14px}
+.file-check input::file-selector-button {padding:9px 14px;border-radius:20px;border:0;background:#ffb000;font:inherit;cursor:pointer}
+#check-status {margin-top:12px}
+.android .shop {padding:42px 22px;text-align:center}
+.shop p+p {font-size:14px;margin-top:6px;color:#715f45}
+.shop .button {background:#ffb000;margin-top:20px;font-size:17px;padding:13px 26px}
+@media (max-width:760px) {
+  .header .menu {display:block}
+  .header .nav.open {display:flex;flex-direction:column;position:absolute}
+  .android .intro {padding-top:62px}
+  .intro h1 {font-size:clamp(27px,7.7vw,32px)}
+  .intro h1 br {display:none}
+  .intro .lead {font-size:18px}
+  .download-box {flex-direction:column;align-items:center;gap:18px;width:min(100%,420px);margin-top:32px}
+  .download-box .scan-title {margin-bottom:12px}
+  .tiles {grid-template-columns:1fr}
+  .tiles article {border-radius:24px}
+  .android h2:not(.scan-title) {font-size:28px}
+  .android section+section {margin-top:64px}
+  .steps li {padding:16px}
+  .steps li::before {top:12px;left:13px;width:30px;height:30px}
+  .steps h3 {padding-left:38px;margin-bottom:14px;min-height:23px}
+  .brands {margin-inline:-7px}
+  .brands button {font-size:clamp(12px,3.35vw,15px)}
+}
+@media(max-width:360px) {
+  .android {width:calc(100% - 32px)}
+  .brands {grid-template-columns:1fr}
+}
+.is-android .download-box {display:block;text-align:center;background:transparent;padding:0;border:none;max-width:530px}
+.is-android .download-box>div {align-items:center}
+.is-android .download-box :is(img,.scan-title) {display:none}
+.is-android .download-box .download-button {display:inline-flex;gap:10px;align-items:center;justify-content:center;color:#221700;background:#ffb000;border-radius:50px;min-height:58px;padding:14px 26px;font-size:18px;text-decoration:none;order:0}
+.is-android .download-button svg {display:block}
+.is-android .version {margin:16px auto 5px}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+.intro h1 {text-wrap:balance}
+@media(max-width:1024px) {
+  .gold-float {inset:17px 115px auto auto;flex-direction:row;gap:6px}
+  .gold-float button,.gold-float button:last-child {width:40px;height:40px;box-shadow:none}
+  .gold-float span {top:10px;left:10px;width:32px;height:32px}
+  .gold-float span:before {top:7px;left:6px;height:7px;box-shadow:9px 0 #251b09}
+  .header .nav-cta {margin-left:93px}
+}
+@media(max-width:900px) and (min-width:761px) {
+  .gold-float {right:16px}
+  .header .nav-cta {display:none}
+  .header {padding-right:126px}
+}
+@media(max-width:760px) {
+  .gold-float {right:70px;top:21px}
+  .intro h1 {font-size:clamp(25px,7.1vw,32px)}
+}
+@media(max-width:360px) {
+  .is-android .download-box .download-button {padding-inline:16px;font-size:16px}
+  .header {padding-inline:16px}
+  .gold-float {right:58px}
+}
+.source a {white-space:nowrap}
+.source,.lead {text-wrap:balance}

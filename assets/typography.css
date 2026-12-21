@@ -45,3 +45,10 @@ button,input,textarea,select {font-family:var(--font-ui)}
   #pricing h2 {font-size:30px;line-height:1.12}
 }
 .hero-copy>h1 {font-weight:700}
+
+@media(min-width:761px) and (max-width:900px){
+  .header .nav {gap:2px}
+  .header .nav a {font-size:13px;padding-inline:4px}
+  .header .nav-cta {padding-inline:12px;font-size:13px}
+  .header .brand {font-size:22px}
+}
