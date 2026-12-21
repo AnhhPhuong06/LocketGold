@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../assets/landing.css?v=2">
   <link rel="stylesheet" href="../assets/checkout.css?v=23">
   <link rel="stylesheet" href="../assets/hero.css?v=22">
-  <link rel="stylesheet" href="../assets/typography.css?v=2">
+  <link rel="stylesheet" href="../assets/typography.css?v=4">
   <link rel="stylesheet" href="../assets/footer.css?v=1">
   <link rel="stylesheet" href="../assets/android.css?v=1">
   <script src="../assets/footer.js?v=2" defer></script>
@@ -110,24 +110,26 @@
       <nav aria-label="Mua Gold">
         <h3>Mua Gold</h3>
         <a href="../#pricing">Bảng giá</a>
-        <a href="#cai-dat">Hướng dẫn</a>
+        <a href="#cai-dat">Hướng dẫn Android</a>
         <a href="#tai-app">App Android</a>
       </nav>
       <nav aria-label="Hướng dẫn">
         <h3>Hướng dẫn</h3>
-        <a href="../#frames">Tùy chỉnh khung</a>
+        <a href="../tuy-chinh/">Tùy chỉnh khung</a>
+        <a href="../tool.html">Tool lời mời</a>
+        <a href="../install-guide/">Hướng dẫn iPhone</a>
       </nav>
       <nav aria-label="Hệ sinh thái Uplocket">
         <h3>Hệ sinh thái Uplocket</h3>
-        <button type="button" data-help="about">Giới thiệu</button>
-        <a href="https://uplocket.io.vn/shop?ref=locket" target="_blank" rel="noopener noreferrer">Shop tài khoản</a>
+        <a href="../gioi-thieu/">Giới thiệu</a>
+        <a href="../shop/?ref=locket">Shop tài khoản</a>
         <a href="../nf/">Netflix</a>
       </nav>
       <nav aria-label="Hỗ trợ">
         <h3>Hỗ trợ</h3>
-        <button type="button" data-help="contact">Liên hệ</button>
-        <button type="button" data-help="terms">Điều khoản</button>
-        <button type="button" data-help="privacy">Chính sách bảo mật</button>
+        <a href="../lien-he/">Liên hệ</a>
+        <a href="../dieu-khoan/">Điều khoản</a>
+        <a href="../chinh-sach-bao-mat/">Chính sách bảo mật</a>
       </nav>
     </div>
     <svg class="gold-wordmark" viewBox="0 0 1080 116" aria-hidden="true" focusable="false">
@@ -145,34 +147,11 @@
   </aside>
   <dialog class="gold-help" aria-labelledby="help-title" data-lenis-prevent>
     <header><h2 id="help-title"></h2><button type="button" aria-label="Đóng" id="help-close">×</button></header>
-    <section id="guide" hidden>
-      <ol>
-        <li>Chọn gói và kiểm tra tên tài khoản Locket trước khi tạo đơn.</li>
-        <li>Với gói trả phí, quét QR trong 15 phút. Giữ nguyên số tiền và nội dung chuyển khoản.</li>
-        <li>Lưu khóa tra cứu để kiểm tra thời điểm cửa hàng nhận tiền và giao gói. Nếu đã chuyển, đừng thanh toán lần nữa.</li>
-      </ol>
-      <p>Để cài lại hồ sơ trên iPhone, mở trang này trong Safari rồi chọn “Cài lại DNS”. Kiểm tra nguồn, máy chủ và chứng chỉ trước khi cài. Không bật tin cậy nếu chưa xác minh được nhà cung cấp.</p>
-      <a class="help-action" href="https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site/" target="_blank" rel="noopener noreferrer">Tra cứu đơn hàng</a>
-    </section>
-    <section id="about" hidden>
-      <p>AnhhPhuongg vận hành cửa hàng độc lập với Locket và Uplocket. Giao diện và hình ảnh tham khảo từ <a href="https://uplocket.io.vn/" target="_blank" rel="noopener noreferrer">Uplocket</a>.</p>
-      <p>Uplocket cung cấp tệp APK Android, Shop tài khoản và trang liên kết Netflix. Các dịch vụ bên ngoài có điều khoản riêng.</p>
-      <a href="../tool.html">Tool lời mời</a> · <a href="https://github.com/AnhhPhuong06/LocketGold" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </section>
-    <section id="terms" hidden>
-      <p>Dùng thử 3 ngày, gói 1 năm 79.000đ (365 ngày), gói vĩnh viễn 89.000đ (không đặt ngày hết hạn trong hệ thống cửa hàng). Thời hạn tính từ lúc giao gói.</p>
-      <p>Cửa hàng xác nhận thanh toán và giao gói riêng từng bước. Tải hồ sơ hoặc chuyển khoản không tự kích hoạt Gold trong ứng dụng Locket.</p>
-      <p>Hồ sơ UpLocket gốc có mã và đường dẫn DNS riêng, chưa được xác minh cho mọi tài khoản. Thời hạn chứng chỉ độc lập với thời hạn gói.</p>
-    </section>
-    <section id="privacy" hidden>
-      <p>Tên tài khoản được gửi đến cửa hàng để tra cứu đơn và đến Uplocket để kiểm tra hồ sơ khi bật tra cứu. Cửa hàng lưu tên tài khoản, thông tin đơn và mã tham chiếu khi xác nhận thanh toán.</p>
-      <p>VietQR nhận thông tin chuyển khoản để tạo ảnh QR. Khi bật tích hợp, SePay gửi thông tin giao dịch cho cửa hàng và Telegram nhận thông báo có mã đơn, tên gói, số tiền.</p>
-      <p>Giữ kín khóa tra cứu. Câu hỏi trong trợ lý chỉ được xử lý tại trình duyệt.</p>
-    </section>
     <section id="contact" hidden>
       <p>Đã chuyển tiền? Dùng khóa riêng để xem tình trạng đơn trước khi thanh toán thêm.</p>
       <a class="help-action" href="https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site/" target="_blank" rel="noopener noreferrer">Tra cứu đơn hàng</a>
       <p>Để báo lỗi trang web, bạn có thể <a href="https://github.com/AnhhPhuong06/LocketGold/issues/new" target="_blank" rel="noopener noreferrer">gửi phản hồi trên GitHub</a>. Phản hồi sẽ hiển thị công khai. Không đăng mã đơn, khóa tra cứu, thông tin tài khoản hoặc ảnh chuyển khoản.</p>
+      <a href="../lien-he/">Xem các kênh hỗ trợ →</a>
     </section>
     <section id="chat" hidden>
       <small>Trả lời tự động trên thiết bị</small>

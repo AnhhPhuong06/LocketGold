@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{margin:0;color:#271c08;background:#fffbf1;font:600 16px/1.6 var(--font-ui)}
+a{color:inherit;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #a45e00;outline-offset:3px}
+header,nav,.brand,.actions{display:flex;align-items:center;gap:24px}
+header{max-width:1200px;justify-content:space-between;padding:18px 24px;margin:auto}
+.brand{gap:9px;font-size:28px;line-height:1;letter-spacing:-1px}
+.brand img{border-radius:9px}
+.brand small{display:block;margin-top:4px;font-size:9px;color:#846d4a;letter-spacing:.04em}
+.order,.actions a,.heading span{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;background:#f4eddd;padding:10px 18px;font-size:15px}
+main,footer{width:min(790px,100% - 40px);margin:auto}
+.heading{text-align:center;max-width:650px;margin:70px auto 40px}
+.heading span{color:#805008;background:#fff0bf;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.04em;margin:14px 0}
+.heading p{font-size:18px;color:#73664f;text-wrap:balance}
+section{background:#fffefa;border:1px solid #eee3cb;border-radius:28px;padding:26px 30px;margin:16px 0}
+section:first-of-type{background:#fff4d4;border-color:#ffe6a7}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.3;margin-bottom:8px}
+section p{color:#554932}
+.actions{gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions a{background:#fff2d1}
+section:first-of-type .actions a{background:white}
+section:first-of-type .actions .primary{background:#ffb300}
+.actions a:hover,.order:hover{background:#ffe19b;text-decoration:none}
+footer{margin-top:62px;border-top:1px solid #e8dec9;text-align:center;color:#67593f;padding:26px 0 42px}
+footer nav{flex-wrap:wrap;justify-content:center;gap:12px 24px;font-size:15px;margin-bottom:22px}
+@media(max-width:760px){
+  header{gap:12px;flex-wrap:wrap;padding:16px 20px}
+  header nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:5px}
+  .brand{font-size:22px}
+  .order,.actions a{font-size:14px;padding:11px 15px}
+  .heading{margin:36px auto 26px}
+  .heading p{font-size:16px}
+  section{padding:20px;border-radius:22px}
+  h2{font-size:20px}
+  footer{margin-top:40px}
+}
+@media(max-width:350px){header{padding-inline:12px}header nav{font-size:13px}.order{padding-inline:10px}main,footer{width:calc(100% - 24px)}}
