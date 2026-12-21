@@ -346,7 +346,7 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 24px 0px' });
 
     revealTargets.forEach(function (target, index) {
       target.classList.add('motion-reveal');
@@ -381,6 +381,7 @@
       const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
       event.preventDefault();
+      if (target.id === 'frames') lenis.resize();
       lenis.scrollTo(target, { offset: -24 });
       history.pushState(null, '', link.hash);
     });

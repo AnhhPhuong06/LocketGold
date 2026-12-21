@@ -1,0 +1,102 @@
+body {background-color:#fffbf1}
+#pricing {padding-bottom:0}
+@media(min-width:961px) {
+  #pricing .gold-plan:nth-child(2) {background:#fff0c6;box-shadow:inset 0 0 0 2px #ffb000;padding-bottom:30px}
+  #pricing .gold-plan:nth-child(2) .button {background:#ffb000}
+  #pricing .gold-plan:nth-child(2) .button:hover {background:#ffbf24}
+  #pricing .gold-plan:first-child {margin-bottom:30px}
+  #pricing .gold-plan:last-child {margin-bottom:20px}
+}
+#pricing .pricing-return {
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;
+  color:#887c69;font:700 15px/20px var(--font-ui)
+}
+#pricing .pricing-return :is(button,a) {
+  appearance:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;
+  background:#fff2d1;border-radius:30px;color:#1c1300;font:inherit;border:0;cursor:pointer
+}
+#pricing .pricing-return :is(button,a):hover {background:#ffe7a3}
+#frames[hidden],.gold-help [hidden],.modal-open .gold-float {display:none!important}
+#frames {margin-top:50px}
+.gold-footer {max-width:1080px;width:calc(100% - 80px);margin:142px auto 0;padding-bottom:31px;color:#1d1402}
+.gold-columns {display:grid;grid-template-columns:234fr 222fr 222fr 222fr 180fr}
+.gold-identity a {display:inline-flex;align-items:center;gap:9px;font:830 30px/34px Nunito,var(--font-ui);letter-spacing:-1.55px}
+.gold-identity span {display:grid;place-items:center;width:33px;height:33px;border-radius:9px;background:#ffb100;color:#bf7400}
+.gold-identity svg {width:19px;height:19px;fill:currentColor;stroke:none}
+.gold-identity small {display:block;margin-top:12px;font:700 15px/24px var(--font-ui);color:#a89d89}
+.gold-columns nav {display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.gold-columns nav :is(h3,a,button) {
+  display:block;text-align:left;margin:0;padding:0;background:none;border:none;
+  color:#1d1402;font:700 18px/26px var(--font-ui);letter-spacing:0
+}
+.gold-columns nav h3 {color:#4b402e}
+.gold-columns nav :is(a,button) {cursor:pointer}
+.gold-columns nav :is(a,button):hover {text-decoration:underline;text-underline-offset:4px;color:#905600}
+.gold-wordmark {display:block;width:100%;height:auto;margin:38px 0 0;overflow:visible;pointer-events:none}
+.gold-wordmark text {font:820 136px Nunito,var(--font-ui);letter-spacing:-5.7px}
+.gold-float {position:fixed;bottom:16px;right:16px;z-index:38;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gold-float button {
+  padding:0;display:grid;place-items:center;position:relative;border:2px solid #fffcf5;color:#ffda49;
+  background:#1b1300;border-radius:50%;width:48px;height:48px;cursor:pointer;overflow:hidden;
+  box-shadow:0 8px 18px #63440d29;transition:transform .18s
+}
+.gold-float button:hover {transform:translateY(-3px)}
+.gold-float button:last-child {background:#251b09;width:64px;height:64px;box-shadow:0 10px 22px #7950062b}
+.gold-float span {position:absolute;width:49px;height:49px;left:19px;top:18px;border-radius:50%;background:linear-gradient(130deg,#ffdb51,#ffb300 73%)}
+.gold-float span:before {content:"";position:absolute;top:11px;left:7px;width:4px;height:8px;background:#251b09;border-radius:4px;box-shadow:12px 0 #251b09}
+body:has(.gold-help[open]) {overflow:hidden}
+.gold-help {
+  inset:0;width:min(420px,calc(100% - 28px));max-height:85dvh;max-width:none;
+  border:1px solid #f6e6c6;border-radius:28px;background:#fffbf1;padding:24px;margin:auto;
+  color:#261c09;font:600 16px/1.5 var(--font-ui);box-shadow:0 16px 70px #422e1b24;overscroll-behavior:contain
+}
+.gold-help::backdrop {background:#23180752;backdrop-filter:blur(4px)}
+.gold-help:has(#chat:not([hidden])) {margin:auto 24px 24px auto}
+.gold-help header,.gold-help form {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.gold-help h2 {font:700 23px/1.25 var(--font-ui);letter-spacing:-.6px;margin:0}
+.gold-help :is(p,ol) {margin:14px 0}
+.gold-help li+li {margin-top:8px}
+.gold-help ol {padding-left:21px}
+.gold-help a:not(.help-action) {color:#744100;text-decoration:underline;text-underline-offset:3px}
+.gold-help button,.help-action {
+  color:inherit;cursor:pointer;border:none;background:#ffefc8;border-radius:24px;padding:8px 12px;
+  font:700 14px/1.4 var(--font-ui)
+}
+.help-action {display:block;text-align:center;background:#ffb100;padding:13px}
+.gold-help header button,.gold-help form button {flex:none;width:38px;height:38px;font-size:22px;padding:0}
+.gold-help form {background:white;border:1px solid #eed9ab;padding:5px 5px 5px 14px;border-radius:50px}
+.gold-help form input {font:600 16px var(--font-ui);border:none;flex:1;min-width:0;background:transparent}
+.gold-help form button {background:#ffb100}
+.help-choices {display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+#help-log {max-height:32dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#help-log p {background:#fff1cf;padding:12px 14px;border-radius:18px 18px 18px 4px;margin-right:20px}
+#help-log .question {background:#30230f;color:white;margin:14px 0 14px 32px;border-radius:18px 18px 4px 18px}
+@media(max-width:1120px) {
+  .gold-columns nav :is(h3,a,button) {font-size:16px}
+  .gold-identity a {font-size:26px}
+}
+@media(max-width:960px) {
+  .gold-columns {grid-template-columns:1fr 1fr;gap:32px 20px}
+  .gold-identity {grid-column:1/-1}
+  .gold-footer {width:calc(100% - 48px);margin-top:86px}
+  .gold-columns nav {gap:8px}
+  .gold-columns nav :is(a,button) {min-height:32px;line-height:32px}
+}
+@media(max-width:760px) {
+  .gold-footer {width:calc(100% - 40px);margin-top:70px;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .gold-columns {gap:24px 14px}
+  .gold-columns nav :is(a,h3,button) {font-size:15px;line-height:21px}
+  .gold-columns nav a {display:flex;align-items:center}
+  #pricing .pricing-return {gap:6px;font-size:13px}
+  #pricing .pricing-return>span {flex-basis:100%;text-align:center;margin-bottom:4px;font-size:15px}
+  #pricing .pricing-return :is(a,button) {padding-inline:clamp(7px,2.7vw,16px);letter-spacing:-.25px}
+  .gold-float {right:10px;bottom:max(12px,env(safe-area-inset-bottom));gap:4px}
+  .gold-float button {width:41px;height:41px}
+  .gold-float button:last-child {width:52px;height:52px}
+  .gold-float span {top:14px;left:14px;width:41px;height:41px}
+  .gold-help,.gold-help:has(#chat:not([hidden])) {margin:auto;padding:18px}
+}
+@media(max-width:350px) {#pricing .pricing-return {font-size:12px}.gold-columns {gap:24px 10px}}
+
+
+@media(min-width:761px) and (max-width:1250px) { .gold-footer {padding-bottom:125px} }

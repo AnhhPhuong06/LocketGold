@@ -22,7 +22,7 @@
   <script src="./assets/landing.js?v=25" defer></script>
   <script src="./assets/uplocket/lenis.min.js" defer></script>
   <script src="./assets/uplocket/frames.js" defer></script>
-  <script src="./assets/visuals.js?v=21" defer></script>
+  <script src="./assets/visuals.js?v=22" defer></script>
   <link rel='stylesheet' href='./assets/holiday.css'>
   <script defer src='./assets/holiday.js'></script>
   <link rel="stylesheet" href="./assets/plans.css?v=22">
@@ -30,6 +30,8 @@
   <link rel="preload" href="./assets/quicksand-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/typography.css?v=1">
   <link rel="stylesheet" href="./assets/payment.css?v=2">
+  <link rel="stylesheet" href="./assets/footer.css?v=1">
+  <script src="./assets/footer.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -122,15 +124,98 @@
   <button type="button" class="button" data-plan="year" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Nâng cấp ngay · Locket Gold 1 Năm">Nâng cấp ngay</button>
 </article>
 </div>
-      <div class="pricing-return"><span>Đã có Gold?</span><a href="#pricing" data-plan="restore" aria-haspopup="dialog" aria-controls="account-modal">Cài lại DNS <span aria-hidden="true">↗</span></a><a href="#frames">Đổi khung viền <span aria-hidden="true">↗</span></a></div>
-      <p class="pricing-note">Gói năm do AnhhPhuongg cung cấp độc lập. Tải hồ sơ hoặc chuyển khoản không tự kích hoạt Gold. Hồ sơ UpLocket vẫn chứa mã và đường dẫn DNS riêng của bản gốc; chưa được xác minh cho mọi tài khoản. Thời hạn chứng chỉ không phải thời hạn gói dịch vụ.</p>
+      <div class="pricing-return"><span>Đã có Gold?</span><a href="#pricing" data-plan="restore" aria-haspopup="dialog" aria-controls="account-modal">Cài lại DNS</a><a href="#frames">Đổi khung viền</a><button type="button" data-help="guide" aria-haspopup="dialog">Hướng dẫn</button></div>
     </section>
-    <section class="frame-section" id="frames" aria-labelledby="frame-title">
+    <section class="frame-section" id="frames" hidden aria-labelledby="frame-title">
       <div class="wrap frame-layout"><div class="frame-copy"><span class="eyebrow">MỘT CHÚT CÁ TÍNH</span><h2 id="frame-title">Khung nhỏ.<br>Cảm xúc to.</h2><p>Chọn khung yêu thích từ thư viện bên dưới. Chạm vào ảnh để đổi khoảnh khắc, hoặc thử một màu viền đơn giản.</p><div class="frame-options" role="group" aria-label="Chọn màu khung minh họa" hidden><button data-theme="gold" class="theme-button active" aria-pressed="true"><i></i>Vàng nắng</button><button data-theme="pink" class="theme-button" aria-pressed="false"><i></i>Hồng mơ</button><button data-theme="blue" class="theme-button" aria-pressed="false"><i></i>Xanh biển</button></div><p class="fine-print">Xem thử và tải khung PNG trên website. Lựa chọn này không thay đổi ứng dụng Locket.</p></div><div class="frame-art"><span class="frame-doodle" aria-hidden="true">✦</span><button class="preview-frame" id="preview-frame" aria-label="Đổi ảnh minh họa" type="button"><img id="preview-photo" src="./assets/puppy.jpg" alt="Ảnh minh họa: chú chó nhỏ" width="900" height="900" loading="lazy"><img id="preview-overlay" src="./assets/uplocket/index/stickers/heart-flat.webp" alt="" width="1254" height="1254" hidden><span id="preview-caption">gửi bạn một chút dễ thương ♡</span></button><p class="frame-selected-label" id="frame-selected-label" aria-live="polite"></p><a class="button button-light frame-download" id="frame-download" href="./assets/uplocket/frames.json" download hidden>Tải khung PNG <svg class="icon"><use href="#download"/></svg></a><span class="frame-label">little moments, big feelings.</span></div></div>
       <div class="wrap frame-library" id="frame-library" hidden><div class="frame-library-head"><div><h3>Khung nào là bạn?</h3><p>Chọn một khung để xem trên ảnh minh họa phía trên.</p></div><label><span class="sr-only">Tìm khung viền theo tên</span><input class="frame-search" id="frame-search" type="search" placeholder="Tìm khung: bear, ribbon, heart…" autocomplete="off"></label></div><div class="frame-gallery" id="frame-gallery" role="group" aria-label="Thư viện khung viền"></div><p class="frame-empty" id="frame-empty" hidden>Không tìm thấy khung phù hợp. Thử tên khác nhé.</p><div class="frame-gallery-footer"><p id="frame-count" role="status" aria-live="polite"></p></div></div>
     </section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="#top"><span class="logo"><svg><use href="#heart"/></svg></span><span>AnhhPhuongg<small>little moments, with love.</small></span></a><div><a href="./tool.html">Tool lời mời</a><a href="https://github.com/AnhhPhuong06/LocketGold" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><p>Dự án độc lập · Hồ sơ không bảo đảm kích hoạt Gold. Tài nguyên hình ảnh tham khảo từ <a href="https://uplocket.io.vn/" target="_blank" rel="noopener noreferrer">Uplocket</a>.</p></footer>
+  <footer class="gold-footer">
+    <div class="gold-columns">
+      <div class="gold-identity">
+        <a href="https://uplocket.io.vn/" target="_blank" rel="noopener noreferrer" aria-label="Uplocket, trang tham khảo bên ngoài">
+          <span><svg aria-hidden="true"><use href="#heart"/></svg></span>Uplocket
+        </a>
+        <small>© 2026 AnhhPhuongg</small>
+      </div>
+      <nav aria-label="Mua Gold">
+        <h3>Mua Gold</h3>
+        <a href="#pricing">Bảng giá</a>
+        <button type="button" data-help="guide">Hướng dẫn</button>
+        <a href="https://uplocket.io.vn/android" target="_blank" rel="noopener noreferrer">App Android</a>
+      </nav>
+      <nav aria-label="Hướng dẫn">
+        <h3>Hướng dẫn</h3>
+        <a href="#frames">Tùy chỉnh khung</a>
+      </nav>
+      <nav aria-label="Hệ sinh thái Uplocket">
+        <h3>Hệ sinh thái Uplocket</h3>
+        <button type="button" data-help="about">Giới thiệu</button>
+        <a href="https://uplocket.io.vn/shop?ref=locket" target="_blank" rel="noopener noreferrer">Shop tài khoản</a>
+        <a href="https://uplocket.io.vn/nf?ref=locket" target="_blank" rel="noopener noreferrer">Netflix miễn phí</a>
+      </nav>
+      <nav aria-label="Hỗ trợ">
+        <h3>Hỗ trợ</h3>
+        <button type="button" data-help="contact">Liên hệ</button>
+        <button type="button" data-help="terms">Điều khoản</button>
+        <button type="button" data-help="privacy">Chính sách bảo mật</button>
+      </nav>
+    </div>
+    <svg class="gold-wordmark" viewBox="0 0 1080 116" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="gold-fade" x2="0" y2="1"><stop stop-color="#ffedbe"/><stop offset="1" stop-color="#fff7e4"/></linearGradient></defs>
+      <text x="-5" y="103" textLength="1089" lengthAdjust="spacingAndGlyphs" fill="url(#gold-fade)">UPLOCKET GOLD</text>
+    </svg>
+  </footer>
+  <aside class="gold-float" aria-label="Hỗ trợ nhanh">
+    <button type="button" data-help="contact" aria-label="Liên hệ hỗ trợ" title="Liên hệ hỗ trợ">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 14v-2a9 9 0 0 1 18 0v5a3 3 0 0 1-3 3h-2M3 12h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2M13 21h2"/>
+      </svg>
+    </button>
+    <button type="button" data-help="chat" aria-label="Hỏi trợ lý" title="Hỏi trợ lý"><span aria-hidden="true"></span></button>
+  </aside>
+  <dialog class="gold-help" aria-labelledby="help-title" data-lenis-prevent>
+    <header><h2 id="help-title"></h2><button type="button" aria-label="Đóng" id="help-close">×</button></header>
+    <section id="guide" hidden>
+      <ol>
+        <li>Chọn gói và kiểm tra tên tài khoản Locket trước khi tạo đơn.</li>
+        <li>Với gói trả phí, quét QR trong 15 phút. Giữ nguyên số tiền và nội dung chuyển khoản.</li>
+        <li>Lưu khóa tra cứu để kiểm tra thời điểm cửa hàng nhận tiền và giao gói. Nếu đã chuyển, đừng thanh toán lần nữa.</li>
+      </ol>
+      <p>Để cài lại hồ sơ trên iPhone, mở trang này trong Safari rồi chọn “Cài lại DNS”. Kiểm tra nguồn, máy chủ và chứng chỉ trước khi cài. Không bật tin cậy nếu chưa xác minh được nhà cung cấp.</p>
+      <a class="help-action" href="https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site/" target="_blank" rel="noopener noreferrer">Tra cứu đơn hàng</a>
+    </section>
+    <section id="about" hidden>
+      <p>AnhhPhuongg vận hành cửa hàng độc lập với Locket và Uplocket. Giao diện và hình ảnh tham khảo từ <a href="https://uplocket.io.vn/" target="_blank" rel="noopener noreferrer">Uplocket</a>.</p>
+      <p>App Android, Shop tài khoản và Netflix miễn phí là các liên kết đến trang Uplocket. Các dịch vụ bên ngoài có điều khoản riêng.</p>
+      <a href="./tool.html">Tool lời mời</a> · <a href="https://github.com/AnhhPhuong06/LocketGold" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </section>
+    <section id="terms" hidden>
+      <p>Dùng thử 3 ngày, gói 1 năm 79.000đ (365 ngày), gói vĩnh viễn 89.000đ (không đặt ngày hết hạn trong hệ thống cửa hàng). Thời hạn tính từ lúc giao gói.</p>
+      <p>Cửa hàng xác nhận thanh toán và giao gói riêng từng bước. Tải hồ sơ hoặc chuyển khoản không tự kích hoạt Gold trong ứng dụng Locket.</p>
+      <p>Hồ sơ UpLocket gốc có mã và đường dẫn DNS riêng, chưa được xác minh cho mọi tài khoản. Thời hạn chứng chỉ độc lập với thời hạn gói.</p>
+    </section>
+    <section id="privacy" hidden>
+      <p>Tên tài khoản được gửi đến cửa hàng để tra cứu đơn và đến Uplocket để kiểm tra hồ sơ khi bật tra cứu. Cửa hàng lưu tên tài khoản, thông tin đơn và mã tham chiếu khi xác nhận thanh toán.</p>
+      <p>VietQR nhận thông tin chuyển khoản để tạo ảnh QR. Khi bật tích hợp, SePay gửi thông tin giao dịch cho cửa hàng và Telegram nhận thông báo có mã đơn, tên gói, số tiền.</p>
+      <p>Giữ kín khóa tra cứu. Câu hỏi trong trợ lý chỉ được xử lý tại trình duyệt.</p>
+    </section>
+    <section id="contact" hidden>
+      <p>Đã chuyển tiền? Dùng khóa riêng để xem tình trạng đơn trước khi thanh toán thêm.</p>
+      <a class="help-action" href="https://anhhphuongg-gold-orders.c-ng-ty-tnhh-1965.chatgpt.site/" target="_blank" rel="noopener noreferrer">Tra cứu đơn hàng</a>
+      <p>Để báo lỗi trang web, bạn có thể <a href="https://github.com/AnhhPhuong06/LocketGold/issues/new" target="_blank" rel="noopener noreferrer">gửi phản hồi trên GitHub</a>. Phản hồi sẽ hiển thị công khai. Không đăng mã đơn, khóa tra cứu, thông tin tài khoản hoặc ảnh chuyển khoản.</p>
+    </section>
+    <section id="chat" hidden>
+      <small>Trả lời tự động trên thiết bị</small>
+      <div id="help-log" role="log" data-lenis-prevent><p>Mình có thể giúp bạn xem giá, tra cứu đơn hoặc tìm hướng dẫn cài DNS.</p></div>
+      <div class="help-choices">
+        <button type="button">Chưa lên Gold</button><button type="button">Bảng giá</button>
+        <button type="button">Cách cài DNS</button><button type="button">Gia hạn gói</button><button type="button">Liên hệ</button>
+      </div>
+      <form id="help-ask"><input required maxlength="180" autocomplete="off" aria-label="Câu hỏi" placeholder="Hỏi về giá, cách cài, gia hạn…"><button aria-label="Gửi câu hỏi">↑</button></form>
+    </section>
+  </dialog>
   <div class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-describedby="account-instructions account-disclaimer" hidden>
     <div class="checkout-shell"><img src="./assets/santa-peek.svg" alt="" class="checkout-santa" aria-hidden="true"><div class="account-panel" tabindex="-1">
       <button class="account-close" type="button" aria-label="Đóng cửa sổ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
