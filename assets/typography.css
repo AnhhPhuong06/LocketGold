@@ -71,7 +71,6 @@ button,input,textarea,select {font-family:var(--font-ui)}
 
 .hero-netflix {display:none}
 @media(min-width:761px){
-  .hero-shell .nav .nav-tool {display:none}
   .hero-shell .header {gap:12px}
   .hero-shell .nav {gap:clamp(4px,1vw,15px)}
   .hero-shell .header .nav a:not(.nf-link){padding-inline:5px}
@@ -94,7 +93,6 @@ button,input,textarea,select {font-family:var(--font-ui)}
 }
 
 @media(min-width:1200px){
-  .hero-shell .nav .nav-tool {display:inline-flex}
   .hero-shell .header .nav {gap:7px}
   .hero-shell .header .nav a {font-size:16px}
 }
